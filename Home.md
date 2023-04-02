@@ -178,7 +178,7 @@ A non-exhaustive list of categorised resource which may be useful is below.
 
 | &#x002A;&#xFE0F;&#x20E3; **DISCLAIMER** |
 | :-------------------------------------- |
-| We do not claim suitability of these resources for your requirements. No affiliation with associated individuals, groups, companies, or ideologies, exists. We do not necessarily endorse, nor are we endorsed by, any of the aforementioned. WANL |
+| We do not claim suitability of these resources for your requirements. No affiliation with associated individuals, groups, companies, or ideologies, exists. We do not necessarily endorse, nor are we endorsed by, any of the aforementioned. [WANL](## "We Are Not Lawyers") |
 
 [conda-mini-doc]:
    https://docs.conda.io/en/latest/miniconda.html
