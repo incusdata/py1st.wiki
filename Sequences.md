@@ -153,7 +153,7 @@ This is more *idiomatic* than: ‘**[if][p-st-if]** [**len**][p-fn-len]**(**‹*
    https://docs.python.org/3/library/functions.html#print
    "Python Reference — Built-In Functions # print()"
 
-# Tuples
+# Tuple
 
 The [**tuple**][p-fn-tuple] built-in function creates immutable sequences — once created, they cannot be modified. Operations on [**tuple**][p-fn-tuple]s, create *copies*. Objects of type [**tuple**][p-fn-tuple] can also be created with literals.
 
@@ -163,7 +163,7 @@ We can create objects of type [**tuple**][p-fn-tuple] using the function, or usi
 
 ### Tuple Function
 
-Calling the [**tuple**][p-fn-tuple] function without arguments, will create an *emtpy* [**tuple**][p-fn-tuple] ([**len**][p-fn-len] is **0**). Alternatively, it will accept any *iterable* expression as argument.
+Calling the [**tuple**][p-fn-tuple] function without arguments, will create an *emtpy* [**tuple**][p-fn-tuple] ([**len**][p-fn-len] is **0**). Alternatively, it will accept any *iterable* expression as argument. For a literal with one item, a trailing comma is required.
 
 #### **py** — *Create tuple with tuple function*
 ```py
@@ -200,7 +200,7 @@ func(11, 22, 33)                 #← ERROR
 func((11, 22, 33))               #→ param=(11, 22, 33)
 ```
 
-As with [Lists](#list), the items in a [**tuple**][p-fn-tuple], can be any ‹*type*›, including other [**tuple**][p-fn-tuple]s, [**list**][p-fn-list]s, other other sequence (whose items in turn can reference other sequences, …, and so on).
+As with [Lists](#list), the items in a [**tuple**][p-fn-tuple], can be any ‹*type*›, including other [**tuple**][p-fn-tuple]s, [**list**][p-fn-list]s, other sequences (whose items can reference other sequences, …, and so on).
 
 #### **py** — *Complex tuple literals*
 ```py
@@ -213,84 +213,80 @@ print("T3 =", T3)
 T3 = ((11, 22), [33, 44], ((55,), 66))
 ```
 
-A [**tuple**] supports all the [common][p-tp-seqs-common] sequence operations, but not the [mutable][mutable][p-tp-seqs-mutable] operations. New [**tuple**][p-fn-tuple]s can be created with the overloaded **+** (concatenation) and **\*** (repetition) operators, both can be used in augmented assignments: **+=** and **\*=**.
-
-## Tuple Subscript
-
-Subscripting a [**tuple**][p-fn-tuple] works exactly the same as [List Subscript](#list-subscript). The only difference being that assignment to a subscript is not allowed.
-
-#### **py** — Tuple subscript*
-```py
-T = 11, 22, 33
-print(T[ 0], T[ 1], T[ 2])       #→ 11 22 33
-print(T[-3], T[-2], T[-1])       #→ 11 22 33
-```
-
+A [**tuple**][p-fn-tuple] supports all the [common][p-tp-seqs-common] sequence operations, but not the [mutable][p-tp-seqs-mutable] operations. New [**tuple**][p-fn-tuple]s can be created with the overloaded **+** (concatenation) and **\*** (repetition) operators, both can be used in augmented assignments: **+=** and **\*=**.
 
 
 # Sequence Operations
 
-### List Length
+As [**list**][p-fn-list], [**tuple**][p-fn-tuple] supports similar operations, we focus on these operations applied to the sequences in general.
 
-The built-in [**len**][p-fn-len] indirectly calls a special **\_\_len\_\_** method, which is implemented in [**list**][p-fn-list] objects to return the *number of items* in the sequence. An empty list will have a [**len**][p-fn-len]gth of **0**.
+### Sequence Length
 
-#### **py** — *Number of items in lists*
+The built-in [**len**][p-fn-len] indirectly calls a special **\_\_len\_\_** method, which is implemented in [**list**][p-fn-list] and other sequence objects to return the *number of items* in the sequence. An empty sequence will have a [**len**][p-fn-len]gth of **0**.
+
+#### **py** — *Number of items in sequences*
 ```py
 L1 = [ 11, [ 22, 33, ], 44, [ 55, 66, ], ]
-print("Number of items =", len(L1))       #→ 4
+print("L1 #items =", len(L1))             #→ L1 #items = 4
 print(len([11, 22, 33, 44, 55, 66]))      #→ 6
 print(len([]))                            #→ 0
 L2 = []
 print(len(L2))                            #→ 0
+T1 = ( 11, [ 22, 33, ], 44, [ 55, 66, ], )
+print("T1 #items =", len(T1))             #→ T1 #items = 4
+T2 = tuple()                              #← empty tuple. 
+print(len(T2))                            #→ 0
 ```
 
-Note that **L1** contains only **4** items, not **6**. Two of the four items are [**list**][p-fn-list]s. Each item is just a reference to some ‹*type*› of object.
+Note that **L1** and **T1** both contain only **4** items, not **6**. Two of the four items are [**list**][p-fn-list]s. Each item is just a reference to some ‹*type*› of object.
 
 [p-fn-len]:
    https://docs.python.org/3/library/functions.html#len
    "Python Reference — Built-In Functions # len()"
 
-### List Subscript
+### Sequence Subscript
 
-Individual items in a [**list**][p-fn-list] can be accessed with the postfix subscript operator applied to a [**list**][p-fn-list] object: ‹*list-obj*›**[** ‹*expr*› **]**. The ‹*expr*›ession between the square brackets, is the *index* of the item to access; which ranges from **0** (first item) to ‘[**len**][p-fn-len]**(**‹*list-obj*›**)** **-** **1**’ (last item). An out of range ‹*index*› will result in raising a **IndexError** exception.
+Individual items in any sequence can be accessed with the postfix subscript operator applied to a ‹*seq-obj*›ect: ‹*seq-obj*›**[** ‹*expr*› **]**. The ‹*expr*›ession between the square brackets, is the *index* of the item to access; which ranges from **0** (first item) to ‘[**len**][p-fn-len]**(**‹*seq-obj*›**)** **-** **1**’ (last item). An out of range ‹*index*› will result in raising a **IndexError** exception.
 
-#### **py** — *List subscript index range*
+#### **py** — *Sequence subscript index range*
 ```py
 L = [11, 22, 33, 44]
 print(L[0], L[1], L[2], L[3], L[len(L)-1]) #→ 11 22 33 44 44 
+T = (11, 22, 33, 44)
+print(T[0], T[1], T[2], T[3], T[len(L)-1]) #→ 11 22 33 44 44 
 ```
 
-Note that **L[3]** results in **44**, which is the last item. The same result can be obtained with: **L[**[**len**][p-fn-len]**(L1)-1]**. The number of items in **L** is **4**.
+Note that **L[3]** and **T[3]** results in **44**, which is the last item. The same result can be obtained with: **L[**[**len**][p-fn-len]**(L1)-1]**, for example. The number of items in **L** and **T**, is **4**.
 
 Negative indexes on a sequence: ‘**[** **-**‹*index*› **]**’, are allowed as a convenient shorthand for: ‘**[** [**len**][p-fn-len]**(**‹*list-obj*›) **-** ‹*index*› **]**’.
 
-#### **py** — *Negative list subscript indexes*
+#### **py** — *Negative sequence subscript indexes*
 ```py
-L = [11, 22, 33, 44]
-print(L[ 0], L[ 1], L[ 2], L[ 3])   #→ 11 22 33 44
-print(L[-4], L[-3], L[-2], L[-1])   #→ 11 22 33 44 
-print(L[-1], L[-2], L[-3], L[-4])   #→ 44 33 22 11
-print(L[len(L)-1], end=" ")         #→ 44
-print(L[len(L)-2], end=" ")         #→ 33
-print(L[len(L)-3], end=" ")         #→ 22
-print(L[len(L)-4])                  #→ 11
+S = [11, 22, 33, 44]                #→ or: `S = ( ··· )`
+print(S[ 0], S[ 1], S[ 2], S[ 3])   #→ 11 22 33 44
+print(S[-4], S[-3], S[-2], S[-1])   #→ 11 22 33 44 
+print(S[-1], S[-2], S[-3], S[-4])   #→ 44 33 22 11
+print(S[len(S)-1], end=" ")         #→ 44
+print(S[len(S)-2], end=" ")         #→ 33
+print(S[len(S)-3], end=" ")         #→ 22
+print(S[len(S)-4])                  #→ 11
 ```
 
-It should be apparent that any item in a [**list**][p-fn-list] can be referenced using either a positive, or a negative, ‹*index*›.
+It should be apparent that any item in a sequence can be referenced using either a positive, or a negative, ‹*index*›.
 
 The subscript operator is convenient shorthand for calling the special **\_\_setitem\_\_** and **\_\_getitem\_\_** methods present in all sequences.
 
 ### List Modification
 
-Since [**list**][p-fn-list]s are mutable, we can modify the values in such an object. We can overwrite existing references, add new items, or even [**del**][p-st-del]ete items.
+Since [**list**][p-fn-list]s are mutable, we can modify the values in such an object. We can overwrite existing references, add new items, or even [**del**][p-st-del]ete items. This is not possible for [**tuple**][p-fn-tuple]s.
 
 #### **py** — *Modifying lists items*
 ```py
 L = [ 11, 22, 33, 44, 55 ]
 print(L)                            #→ [11, 22, 33, 44, 55]
-L[2] = 99
+L[2] = 99                           #← assignment statement.
 print(L)                            #→ [11, 22, 99, 44, 55]
-del L[2]
+del L[2]                            #← delete statement.
 print(L)                            #→ [11, 22, 44, 55]
 ```
 
@@ -298,18 +294,29 @@ Note that [**del**][p-st-del] is a *statement*, not a built-in function.
 
 In order to add more items to a list, we can use ‘‹*list-obj*›**.append(**‹*item*›**)**’ to append a single item; or ‘‹*list-obj*›**.extend(**‹*iterable*›**)**’ to append multiple items. Both add items at the *end* of the [**list**][p-fn-list]. Think of **append** as ‘pushing’ items onto the list; the corresponding ‘‹*list-obj*›**.pop()**’, will *remove* the last item.
 
-The plus operator (**+**) applies to sequences, including [**list**][p-fn-list]s. It will concatenate two lists, resulting in a new list. It also works with augmented assignment (**+=**).
-
-#### **py** — *Appending items and concatenation*
+#### **py** — *Appending and removing list items*
 ```py
-L1  = [ 1, 2, ]                     #← L1=[1,2]
-L1  = L1 + [ 3 ]                    #← L1=[1,2,3]
-L1 += [4, 5]                        #← L1=[1,2,3,4,5]
-L2 = [ 6, 7 ]
-L1 += L2                            #← L1=[1,2,3,4,5,6,7]
+L1 = [ 1, 2, 3, 4, 5, 6, 7 ]        #← L1=[1,2,3,4,5,6,7]
 L1.pop() ; L1.pop() ; L1.pop()      #← L1=[1,2,3,4]
 L1.append(5)                        #← L1=[1,2,3,4,5]
 L1.extend(L2)                       #← L1=[1,2,3,4,5,6,7]
+```
+
+## Sequence Concatenation
+
+The plus operator (**+**) applies to all sequences. It will concatenate two sequences of the same ‹*type*›, resulting in a new sequence. It also works with augmented assignment (**+=**).
+
+#### **py** — *Sequence concatenation*
+```py
+S1 = [ 11, 22 ]
+S1 = S1 + S1 + S1
+print(S1)                           #→ [11,22, 11,22, 11, 22]
+S1 = [ 11, 22 ]
+S1 += [ 33, 44, 55 ]
+print(S1)                           #→ [11,22,33,44,55]
+S1 = ( 11, 22 )
+S1 += S1 + S1
+print(S1)                           #→ (11,22, 11,22, 11,22)
 ```
 
 The ‹*list-obj*›**.clear** method will empty the [**list**][p-fn-list], and the ‹*list-obj*›**.copy** method will make a shallow copy. The ‹*list-obj*›**.insert** method can insert an new item at a given ‹*index*›.
