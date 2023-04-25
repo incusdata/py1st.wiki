@@ -153,7 +153,82 @@ This is more *idiomatic* than: ‘**[if][p-st-if]** [**len**][p-fn-len]**(**‹*
    https://docs.python.org/3/library/functions.html#print
    "Python Reference — Built-In Functions # print()"
 
-## List Operations
+# Tuples
+
+The [**tuple**][p-fn-tuple] built-in function creates immutable sequences — once created, they cannot be modified. Operations on [**tuple**][p-fn-tuple]s, create *copies*. Objects of type [**tuple**][p-fn-tuple] can also be created with literals.
+
+## Tuple Creation
+
+We can create objects of type [**tuple**][p-fn-tuple] using the function, or using a tuple literal.
+
+### Tuple Function
+
+Calling the [**tuple**][p-fn-tuple] function without arguments, will create an *emtpy* [**tuple**][p-fn-tuple] ([**len**][p-fn-len] is **0**). Alternatively, it will accept any *iterable* expression as argument.
+
+#### **py** — *Create tuple with tuple function*
+```py
+T1 = tuple()                     #← empty tuple.
+T2 = tuple("ABC")                #← T2=('A','B','C')
+T3 = tuple(range(6))             #← T3=(0,1,2,3,4,5)
+```
+
+When a [**tuple**][p-fn-tuple] is converted to a string, the items are separated with a comma, and they will all be surrounded by parentheses.
+
+### Tuple Literals
+
+A literal [**tuple**][p-fn-tuple] *can* be surrounded by parentheses, but because parentheses are also used for arithmetic grouping, and function calls, Python uses other heuristics to determine if a literal is a [**tuple**][p-fn-tuple]. Here, the comma separating items, becomes important.
+
+#### **py** — *Create tuples with tuple literals*
+```py
+T1 = ()                          #← empty tuple literal.
+T2 = (11, 22, 33)                #← parentheses optional.
+T3 =  11, 22, 33                 #← equivalent to above.
+T4 = (11, 22, 33,)               #← trailing comma OK.
+T4 =  11, 22, 33,                #← trailing comma also OK.
+T5 = (11)                        #← NOT A TUPLE.
+T6 = (11,)                       #← tuple with one item.
+T7 =  11,                        #← tuple with one item.
+```
+
+Passing a [**tuple**][p-fn-tuple] literal as an argument requires the parentheses.
+
+#### **py** — *Pass tuple literal as argument*
+```py
+def func (param): print(f"param={param})
+
+func(11, 22, 33)                 #← ERROR
+func((11, 22, 33))               #→ param=(11, 22, 33)
+```
+
+As with [Lists](#list), the items in a [**tuple**][p-fn-tuple], can be any ‹*type*›, including other [**tuple**][p-fn-tuple]s, [**list**][p-fn-list]s, other other sequence (whose items in turn can reference other sequences, …, and so on).
+
+#### **py** — *Complex tuple literals*
+```py
+T1 = 11, 22
+T2 = 55,
+T3 = (T1, [33, 44], (T2, 66)) 
+print("T3 =", T3)
+```
+```
+T3 = ((11, 22), [33, 44], ((55,), 66))
+```
+
+A [**tuple**] supports all the [common][p-tp-seqs-common] sequence operations, but not the [mutable][mutable][p-tp-seqs-mutable] operations. New [**tuple**][p-fn-tuple]s can be created with the overloaded **+** (concatenation) and **\*** (repetition) operators, both can be used in augmented assignments: **+=** and **\*=**.
+
+## Tuple Subscript
+
+Subscripting a [**tuple**][p-fn-tuple] works exactly the same as [List Subscript](#list-subscript). The only difference being that assignment to a subscript is not allowed.
+
+#### **py** — Tuple subscript*
+```py
+T = 11, 22, 33
+print(T[ 0], T[ 1], T[ 2])       #→ 11 22 33
+print(T[-3], T[-2], T[-1])       #→ 11 22 33
+```
+
+
+
+# Sequence Operations
 
 ### List Length
 
@@ -245,7 +320,7 @@ The ‹*list-obj*›**.sort** method will perform an in-place ordering of the it
 
 Other built-in functions also accept iterables, like [**sum**][p-fn-sum], [**min**][p-fn-min] and [**max**][p-fn-max]. The **sum** method will only work in numeric types, while the other two will only work with object types that implement special **\_\_min\_\_** and **\_\_max\_\_** methods.
 
-The overloaded asterisk (**\***) will *repeat* a list ‹*count*› number of times, where ‹*count*› must be an [**int**][p-fn-int]eger ‹*expr*›ession. The ‹*count*› can be on the left hand side, or right hand side, of the asterisk: ‘‹*list-obj*› **\*** ‹*count*›’ ‖ ‹*count*› **\*** ‹*list-obj*›’.
+The overloaded asterisk (**\***) will *repeat* a list ‹*count*› number of times, where ‹*count*› must be an [**int**][p-fn-int]eger ‹*expr*›ession. The ‹*count*› can be on the left hand side, or right hand side, of the asterisk: ‘‹*list-obj*› **\*** ‹*count*›’ ‖ ‘‹*count*› **\*** ‹*list-obj*›’.
 
 #### **py** — *List repetition*
 ```py
