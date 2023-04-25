@@ -1,6 +1,6 @@
 [Data structures][p-tp-seqs] that other languages call *collections* or *containers*, Python calls *sequences*, and provides several built-in sequences like [**list**][p-fn-list], which is a [mutable][p-tp-seqs-mutable] sequence; [**tuple**][p-fn-tuple], which is an [immutable][w-immutable] sequence; [**dict**][p-fn-dict], which is a key-value pair mapping; [**str**][p-fn-str], which is a sequence of characters; and [**set**][p-fn-set]s of unique keys.
 
-All sequences are *iterable*, which means their items can be accessed one-by-one. Many standard sequences support some [common][p-tp-seqs-common] operations, while [mutable][p-tp-seqs-mutable] supports more, and can perform operations directly on the items (in-place).
+All sequences are [iterable], i.e., they support the [**iter**][p-fn-iter] and [**next**][p-fn-next] build-in functions. This means their items can be accessed one-by-one. Many standard sequences support some [common][p-tp-seqs-common] operations, while [mutable][p-tp-seqs-mutable] supports more, and can perform operations directly on the items (in-place).
 
 [p-tp-seqs]:
    https://docs.python.org/3/library/stdtypes.html#sequence-types-list-tuple-range
@@ -29,6 +29,15 @@ All sequences are *iterable*, which means their items can be accessed one-by-one
 [p-fn-set]:
    https://docs.python.org/3/library/functions.html#func-set
    "Python Reference — Built-In Functions # set()"
+[w-iterator]:
+   https://en.wikipedia.org/wiki/Iterator
+   "Wikipedia — Iterator"
+[p-fn-iter]:
+   https://docs.python.org/3/library/functions.html#iter
+   "Python Reference — Built-In Functions # iter()"
+[p-fn-next]:
+   https://docs.python.org/3/library/functions.html#next
+   "Python Reference — Built-In Functions # next()"
 
 # List
 
