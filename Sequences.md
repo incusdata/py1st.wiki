@@ -231,7 +231,7 @@ The ‹*list-obj*›**.sort** method will perform an in-place ordering of the it
 
 Other built-in functions also accept iterables, like [**sum**][p-fn-sum], [**min**][p-fn-min] and [**max**][p-fn-max]. The **sum** method will only work in numeric types, while the other two will only work with object types that implement special **\_\_min\_\_** and **\_\_max\_\_** methods.
 
-The overloaded asterisk (**\***) will *repeat* a list ‹*count*› number of times, where ‹*count*› must be an [**int**][p-fn-int]eger ‹*expr*›ession. The ‹*count*› can be on the left hand side, or right hand side, of the asterisk.
+The overloaded asterisk (**\***) will *repeat* a list ‹*count*› number of times, where ‹*count*› must be an [**int**][p-fn-int]eger ‹*expr*›ession. The ‹*count*› can be on the left hand side, or right hand side, of the asterisk: ‘‹*list-obj*› **\*** ‹*count*›’ ‖ ‹*count*› **\*** ‹*list-obj*›’.
 
 #### **py** — *List repetition*
 ```py
