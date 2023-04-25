@@ -1,0 +1,265 @@
+[Data structures][p-tp-seqs] that other languages call *collections* or *containers*, Python calls *sequences*, and provides several built-in sequences like [**list**][p-fn-list], which is a [mutable][p-tp-seqs-mutable] sequence; [**tuple**][p-fn-tuple], which is an [immutable][w-immutable] sequence; [**dict**][p-fn-dict], which is a key-value pair mapping; and [**str**][p-fn-str], which is a sequence of characters. All sequences are *iterable*, which means their items can be accessed one-by-one. Many standard sequences support some [common][p-tp-seqs-common] operations.
+
+[p-tp-seqs]:
+   https://docs.python.org/3/library/stdtypes.html#sequence-types-list-tuple-range
+   "Python Reference — Sequence Types — list, tuple, range"
+[p-fn-list]:
+   https://docs.python.org/3/library/functions.html#func-list
+   "Python Reference — Built-In Functions # list()"
+[p-fn-tuple]:
+   https://docs.python.org/3/library/functions.html#func-tuple
+   "Python Reference — Built-In Functions # tuple()"
+[p-fn-dict]:
+   https://docs.python.org/3/library/functions.html#func-dict
+   "Python Reference — Built-In Functions # dict()"
+[p-fn-str]:
+   https://docs.python.org/3/library/functions.html#func-str
+   "Python Reference — Built-In Functions # str()"
+[w-immutable]:
+   https://en.wikipedia.org/wiki/Immutable_object
+   "Wikipedia — Immutable Object"
+[p-tp-seqs-common]:
+   https://docs.python.org/3/library/stdtypes.html#common-sequence-operations
+   "Python Reference — Standard Types # Common Sequence Operations"
+[p-tp-seqs-mutable]:
+   https://docs.python.org/3/library/stdtypes.html#mutable-sequence-types
+   "Python Reference — Standard Types # Mutable Sequence Types"
+
+# List
+
+The [**list**][p-fn-list] ‹*type*› represents a flexible and mutable sequence. An object of ‹*type*› [**list**][p-fn-list] can be created in several ways, and each item is a reference to any object, including other [**list**][p-fn-list]s.
+
+## List Creation
+
+Objects of ‹*type*› [**list**][p-fn-list] can be created by function call, or by using list literals.
+
+### List Type Function
+
+Like all type functions, [**list**][p-fn-list] can create a list object from any *iterable* ‹*expr*›ession (‹*iter-expr*›). When passed no arguments, it returns an *empty* sequence.
+
+&nbsp;&nbsp;&nbsp;&nbsp; [**list**][p-fn-list]**(** [ ‹*iter-expr*› ] **)**
+
+#### **py** — *Create lists with the list function*
+```py
+L1 = list()                    #← empty list.
+L2 = list("ABC")               #← L2 = ['A', 'B', 'C']
+L3 = list(range(5))            #← L3 = [0, 1, 2, 3, 4]
+print(type(L1))                #→ class list
+```
+
+### List Literals
+
+We can also create a [**list**][p-fn-list] object using a *list literal*, which is a set of square brackets delimiting zero or more items (‹*expr*›essions), separated by a comma (**,**). A trailing comma is allowed. The ‹*type*›s of the items do not have to be the same, since each item is a *reference* to an object.
+
+#### **py** — *Create lists with list literals*
+```py
+L1 = []                        #← empty list.
+L2 = ["A", "B", "C"]
+L3 = [11, 22.33, "STRING"]     #← `int`, `float` and `str`.
+print(L1, L2, L3)
+```
+```
+[] ['A', 'B', 'C'] [11, 22.33, 'STRING']
+```
+
+As with all ‹*type*›s, [**list**][p-fn-list] objects are convertible to [**str**][p-fn-str]ing, implicitly, or explicitly. When converted to a string, the representation will surround the items with square brackets, with the items separated by commas.
+
+List items can reference any ‹*type*› of object, even other [**list**][p-fn-list]s.
+
+#### **py** — *Lists of lists*
+```py
+L1 = [11, 22]
+L2 = [33, 44, 55]
+L3 = [L1, L2, [66, 77], "ABC", ] 
+print(f"L3={L3}")
+```
+```
+L3=[[11, 22], [33, 44, 55], [66, 77], 'ABC']
+```
+
+As can be seen with **L3**, a trailing comma is a allowed as a matter of convenience. This is especially useful when the [**list**][p-fn-list] literal spans several lines.
+
+#### **py** — *List literals spanning lines*
+```py
+L1 = [
+   "First item",
+   "Second item",
+   "Third item",
+   ]
+```
+
+Leading spaces are not relevant, and the trailing comma makes it easy to add more items. The indentation level of the closing square bracket delimiter, is also not significant. The following example is entirely legal, but not recommended:
+
+#### **py** — *Legal but ‘ugly’ indentation*
+```py
+if True:
+   L1 = [
+   "First item",
+"Second item",
+                  "Third item",
+]
+   print(L1)
+```
+
+Syntax-wise, it is only important for **L1** and [**print**][p-fn-print] to be consistently indented. But, the code above is difficult for humans to read and understand.
+
+### Empty Lists
+
+An empty [**list**][p-fn-list] when converted to [**bool**][p-fn-bool]ean, will return [**False**][p-lit-false]. Any other value, will produce [**True**][p-lit-true]. This is useful with the [**if**][p-st-if] statement, where ‘**if** ‹*list-expr*›**:**’ becomes an abstraction for ‘if the ‹*list-expr*› is non-empty…’.
+
+#### **py** — *Empty list abstraction*
+```py
+print(bool([]))             #→ False
+print(bool(list()))         #→ False
+
+L1 = []
+if L1:
+   print("List is not empty")
+else
+   print("List is empty")
+
+print(bool(L1))             #→ False
+```
+
+This is more *idiomatic* than: ‘**[if][p-st-if]** [**len**][p-fn-len]**(**‹*list-obj*›**)** **==** **0:**’.
+
+[p-fn-bool]:
+   https://docs.python.org/3/library/functions.html#bool
+   "Python Reference — Built-In Functions # bool()"
+[p-lit-false]:
+   https://docs.python.org/3/library/constants.html#False 
+   "Python Literals — False (bool)"
+[p-lit-true]:
+   https://docs.python.org/3/library/constants.html#True 
+   "Python Literals — True (bool)"
+[p-st-if]:
+   https://docs.python.org/3/reference/compound_stmts.html#the-if-statement
+   "Python Reference — Compound Statements # 8.1 If Statement"
+[p-fn-print]:
+   https://docs.python.org/3/library/functions.html#print
+   "Python Reference — Built-In Functions # print()"
+
+## List Operations
+
+### List Length
+
+The built-in [**len**][p-fn-len] indirectly calls a special **\_\_len\_\_** method, which is implemented in [**list**][p-fn-list] objects to return the *number of items* in the sequence. An empty list will have a [**len**][p-fn-len]gth of **0**.
+
+#### **py** — *Number of items in lists*
+```py
+L1 = [ 11, [ 22, 33, ], 44, [ 55, 66, ], ]
+print("Number of items =", len(L1))       #→ 4
+print(len([11, 22, 33, 44, 55, 66]))      #→ 6
+print(len([]))                            #→ 0
+L2 = []
+print(len(L2))                            #→ 0
+```
+
+Note that **L1** contains only **4** items, not **6**. Two of the four items are [**list**][p-fn-list]s. Each item is just a reference to some ‹*type*› of object.
+
+[p-fn-len]:
+   https://docs.python.org/3/library/functions.html#len
+   "Python Reference — Built-In Functions # len()"
+
+### List Subscript
+
+Individual items in a [**list**][p-fn-list] can be accessed with the postfix subscript operator applied to a [**list**][p-fn-list] object: ‹*list-obj*›**[** ‹*expr*› **]**. The ‹*expr*›ession between the square brackets, is the *index* of the item to access; which ranges from **0** (first item) to ‘[**len**][p-fn-len]**(**‹*list-obj*›**)** **-** **1**’ (last item). An out of range ‹*index*› will result in raising a **IndexError** exception.
+
+#### **py** — *List subscript index range*
+```py
+L = [11, 22, 33, 44]
+print(L[0], L[1], L[2], L[3], L[len(L)-1]) #→ 11 22 33 44 44 
+```
+
+Note that **L[3]** results in **44**, which is the last item. The same result can be obtained with: **L[**[**len**][p-fn-len]**(L1)-1]**. The number of items in **L** is **4**.
+
+Negative indexes on a sequence: ‘**[** **-**‹*index*› **]**’, are allowed as a convenient shorthand for: ‘**[** [**len**][p-fn-len]**(**‹*list-obj*›) **-** ‹*index*› **]**’.
+
+#### **py** — *Negative list subscript indexes*
+```py
+L = [11, 22, 33, 44]
+print(L[ 0], L[ 1], L[ 2], L[ 3])   #→ 11 22 33 44
+print(L[-4], L[-3], L[-2], L[-1])   #→ 11 22 33 44 
+print(L[-1], L[-2], L[-3], L[-4])   #→ 44 33 22 11
+print(L[len(L)-1], end=" ")         #→ 44
+print(L[len(L)-2], end=" ")         #→ 33
+print(L[len(L)-3], end=" ")         #→ 22
+print(L[len(L)-4])                  #→ 11
+```
+
+It should be apparent that any item in a [**list**][p-fn-list] can be referenced using either a positive, or a negative, ‹*index*›.
+
+The subscript operator is convenient shorthand for calling the special **\_\_setitem\_\_** and **\_\_getitem\_\_** methods present in all sequences.
+
+### List Modification
+
+Since [**list**][p-fn-list]s are mutable, we can modify the values in such an object. We can overwrite existing references, add new items, or even [**del**][p-st-del]ete items.
+
+#### **py** — *Modifying lists items*
+```py
+L = [ 11, 22, 33, 44, 55 ]
+print(L)                            #→ [11, 22, 33, 44, 55]
+L[2] = 99
+print(L)                            #→ [11, 22, 99, 44, 55]
+del L[2]
+print(L)                            #→ [11, 22, 44, 55]
+```
+
+Note that [**del**][p-st-del] is a *statement*, not a built-in function.
+
+In order to add more items to a list, we can use ‘‹*list-obj*›**.append(**‹*item*›**)**’ to append a single item; or ‘‹*list-obj*›**.extend(**‹*iterable*›**)**’ to append multiple items. Both add items at the *end* of the [**list**][p-fn-list]. Think of **append** as ‘pushing’ items onto the list; the corresponding ‘‹*list-obj*›**.pop()**’, will *remove* the last item.
+
+The plus operator (**+**) applies to sequences, including [**list**][p-fn-list]s. It will concatenate two lists, resulting in a new list. It also works with augmented assignment (**+=**).
+
+#### **py** — *Appending items and concatenation*
+```py
+L1  = [ 1, 2, ]                     #← L1=[1,2]
+L1  = L1 + [ 3 ]                    #← L1=[1,2,3]
+L1 += [4, 5]                        #← L1=[1,2,3,4,5]
+L2 = [ 6, 7 ]
+L1 += L2                            #← L1=[1,2,3,4,5,6,7]
+L1.pop() ; L1.pop() ; L1.pop()      #← L1=[1,2,3,4]
+L1.append(5)                        #← L1=[1,2,3,4,5]
+L1.extend(L2)                       #← L1=[1,2,3,4,5,6,7]
+```
+
+The ‹*list-obj*›**.clear** method will empty the [**list**][p-fn-list], and the ‹*list-obj*›**.copy** method will make a shallow copy. The ‹*list-obj*›**.insert** method can insert an new item at a given ‹*index*›.
+
+The ‹*list-obj*›**.index**, ‹*list-obj*›**.count** and ‹*list-obj*›**.remove**, all accept item *values*; where **index** will return the first ‹*index*› where a *value* is found; **count** will count the number of items equal to a *value*; and **remove** will delete the first item with that *value*.
+
+The ‹*list-obj*›**.sort** method will perform an in-place ordering of the items based on their values. The ‹*list-obj*›**.reverse** method will reverse all the items in-place. The [**sorted**][p-fn-sorted] and [**reverse**][p-fn-reversed] built-ins will make *copies* of a [**list**][p-fn-list] object, unlike the corresponding methods.
+
+Other built-in functions also accept iterables, like [**sum**][p-fn-sum], [**min**][p-fn-min] and [**max**][p-fn-max]. The **sum** method will only work in numeric types, while the other two will only work with object types that implement special **\_\_min\_\_** and **\_\_max\_\_** methods.
+
+The overloaded asterisk (**\***) will *repeat* a list ‹*count*› number of times, where ‹*count*› must be an [**int**][p-fn-int]eger ‹*expr*›ession. The ‹*count*› can be on the left hand, or right hand, side of the asterisk
+
+#### **py** — *List repetition*
+```py
+L = [11, 22]
+print(L * 3)                     #→ [11,22, 11,22, 11,22]
+print(3 * L)                     #→ [11,22, 11,22, 11,22]
+L *= 3
+print(L)                         #→ [11,22, 11,22, 11,22]
+```
+
+[p-st-del]:
+   https://docs.python.org/3/reference/simple_stmts.html#the-del-statement
+   "Python Reference — Simple Statements # 7.5 The del Statement"
+[p-fn-sum]:
+   https://docs.python.org/3/library/functions.html#sum
+   "Python Reference — Built-In Functions # sum()"
+[p-fn-min]:
+   https://docs.python.org/3/library/functions.html#min
+   "Python Reference — Built-In Functions # min()"
+[p-fn-max]:
+   https://docs.python.org/3/library/functions.html#max
+   "Python Reference — Built-In Functions # max()"
+[p-fn-sorted]:
+   https://docs.python.org/3/library/functions.html#sorted
+   "Python Reference — Built-In Functions # sorted()"
+[p-fn-reversed]:
+   https://docs.python.org/3/library/functions.html#reversed
+   "Python Reference — Built-In Functions # reversed()"
+[p-fn-int]:
+   https://docs.python.org/3/library/functions.html#int
+   "Python Reference — Built-In Functions # int()"
