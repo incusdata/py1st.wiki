@@ -188,9 +188,12 @@ T4 =  11, 22, 33,                #← trailing comma also OK.
 T5 = (11)                        #← NOT A TUPLE.
 T6 = (11,)                       #← tuple with one item.
 T7 =  11,                        #← tuple with one item.
+T8 = (11,                        #← parentheses required.
+      22,                        #
+      33,)                       #
 ```
 
-Passing a [**tuple**][p-fn-tuple] literal as an argument requires the parentheses.
+In the last statement the parentheses are required; the trailing comma is still optional. Passing a [**tuple**][p-fn-tuple] literal as an argument also requires the parentheses:
 
 #### **py** — *Pass tuple literal as argument*
 ```py
@@ -214,7 +217,6 @@ T3 = ((11, 22), [33, 44], ((55,), 66))
 ```
 
 A [**tuple**][p-fn-tuple] supports all the [common][p-tp-seqs-common] sequence operations, but not the [mutable][p-tp-seqs-mutable] operations. New [**tuple**][p-fn-tuple]s can be created with the overloaded **+** (concatenation) and **\*** (repetition) operators, both can be used in augmented assignments: **+=** and **\*=**.
-
 
 # Sequence Operations
 
@@ -319,6 +321,25 @@ S1 += S1 + S1
 print(S1)                           #→ (11,22, 11,22, 11,22)
 ```
 
+## Sequence Repetition
+
+Any sequence can be repeated ‹*count*› times using the asterisk (**\***) operator, where ‹*count*› is an [**int**][p-fn-int]eger expression that can appear on the left or right of the asterisk. The other operand must be a sequence.
+
+#### **py** — *Sequence repetition*
+```py
+L = [11, 22]
+print(L * 3)                     #→ [11,22, 11,22, 11,22]
+print(3 * L)                     #→ [11,22, 11,22, 11,22]
+N = 3 ; L *= N
+print(L)                         #→ [11,22, 11,22, 11,22]
+print((11, 22) * N)              #→ (11,22, 11,22, 11,22)
+print(N * (11, 22))              #→ (11,22, 11,22, 11,22)
+print("ABC" * N)                 #→ ABCABCABC
+print(N * "ABC")                 #→ ABCABCABC
+```
+
+## Other Operations
+
 The ‹*list-obj*›**.clear** method will empty the [**list**][p-fn-list], and the ‹*list-obj*›**.copy** method will make a shallow copy. The ‹*list-obj*›**.insert** method can insert an new item at a given ‹*index*›.
 
 The ‹*list-obj*›**.index**, ‹*list-obj*›**.count** and ‹*list-obj*›**.remove**, all accept item *values*; where **index** will return the first ‹*index*› where a *value* is found; **count** will count the number of items equal to a *value*; and **remove** will delete the first item with that *value*.
@@ -328,15 +349,6 @@ The ‹*list-obj*›**.sort** method will perform an in-place ordering of the it
 Other built-in functions also accept iterables, like [**sum**][p-fn-sum], [**min**][p-fn-min] and [**max**][p-fn-max]. The **sum** method will only work in numeric types, while the other two will only work with object types that implement special **\_\_min\_\_** and **\_\_max\_\_** methods.
 
 The overloaded asterisk (**\***) will *repeat* a list ‹*count*› number of times, where ‹*count*› must be an [**int**][p-fn-int]eger ‹*expr*›ession. The ‹*count*› can be on the left hand side, or right hand side, of the asterisk: ‘‹*list-obj*› **\*** ‹*count*›’ ‖ ‘‹*count*› **\*** ‹*list-obj*›’.
-
-#### **py** — *List repetition*
-```py
-L = [11, 22]
-print(L * 3)                     #→ [11,22, 11,22, 11,22]
-print(3 * L)                     #→ [11,22, 11,22, 11,22]
-L *= 3
-print(L)                         #→ [11,22, 11,22, 11,22]
-```
 
 [p-st-del]:
    https://docs.python.org/3/reference/simple_stmts.html#the-del-statement
