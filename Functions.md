@@ -534,9 +534,9 @@ This is really rather tricky and specialised, since it ‘fine-tunes’ the *des
 
 # Function Scope
 
-A function ‘body’ is a ‹*block*›, which is a *nested scope* within an *outer* scope. Python's [scope][w-scope] implementation is called *lexical scoping*, or *static scoping*, documented under [Naming and Binding][p-exm-naming] and the [tutorial][p-tut-scopes]. Python is not a block-scoped language.
+A function ‘body’ is a ‹*block*›, which is always a *nested scope* within an *outer* scope. Python's [scope][w-scope] implementation is called *lexical scoping*, or *static scoping*, documented under [Naming and Binding][p-exm-naming] and the [tutorial][p-tut-scopes]. Python is not a block-scoped language.
 
-A function's scope is always nested inside another scope, often the global scope, which is the area outside of other blocks (no indentation at all). 
+Python implements scope with dictionaries. A reference to a function's ‘local scope’ can be obtained with the built-in [**locals**][p-fn-locals] function.
 
 Names created in a nested scope, are only visible in that scope, and in deeper nested scopes. When an ‹*ident*›ifier is referenced, Python looks for the name starting in the current scope, then looking upwards to the next higher scope, and so on, until it reaches the global scope. If it cannot find it there, it will look in its list of [built-in][p-lib-builtin] names.
 
