@@ -6,7 +6,7 @@ Functions are created with the [**def** keyword][p-st-def], with a name (‹*ide
 
 Just like assignment, [**def**][p-st-def] creates a name, and associates that name with the code ‘value’. Multiple names can reference the same function, just like multiple names can store references to the same list, tuple, dictionary, etc.
 
-A function must have at least one statement, even if it is just a null statement: [**pass**][p-st-pass].
+A function's ‹*block*› must contain at least one statement, even if it is just a null statement ([**pass**][p-st-pass]).
 
 #### **Syntax** — *Function Definition*
 
@@ -126,57 +126,6 @@ See [Sphinx][sphinx-home] for further conventions on documenting Python code.
 [w-tests]:
    https://en.wikipedia.org/wiki/Test-driven_development
    "Wikipedia — Test-Driven Development"
-
-# Callable Objects
-
-Functions are [**callable**][p-fn-callable] [**first-class**][wp-fcf] objects created with the [**def**][p-st-def] keyword. Functions defined inside a class are called *methods*.
-
-[wp-fcf]:
-   https://en.wikipedia.org/wiki/First-class_function
-   "Wikipedia — First-class functions"
-
-Ultimately, a function is an *object* that is [**callable**][p-fn-callable]. This ‘callable value’ can be associated with an ‹*ident*›ifier, which is what [**def**][p-st-def] does. It can be stored in sequences, passed as argument, or returned from functions… just like you can do with *any* value of *any* type; in other words: **any** ‹*expr*›ession.
-
-Technically, a callable object will have a [**\_\_call\_\_**][p-dm-call] method, which is implicitly called when you call the ‹*object*› using ‘normal’ syntax. For methods, this means:
-
-&nbsp;&nbsp;&nbsp;&nbsp; ‹*object*›**(** ‹*args*› **)** &nbsp;&nbsp; ≡ &nbsp;&nbsp; ‹*object*›**.\_\_call\_\_(** ‹*object*›**,** ‹*args*› **)**
-
-For [built-in][p-fn] and [user-defined][p-st-def] functions, this becomes:
-
-&nbsp;&nbsp;&nbsp;&nbsp; ‹*ident*›**(** ‹*args*› **)** &nbsp;&nbsp; ≡ &nbsp;&nbsp; ‹*ident*›**.\_\_call\_\_(**‹*args*› **)**
-
-[p-fn-callable]:
-   https://docs.python.org/3/library/functions.html#callable
-   "Python Reference — Built-In Functions # callable()"
-[p-dm-call]:
-   https://docs.python.org/3/reference/datamodel.html#object.__call__
-   "Python Reference — Data Model # ‹obj›.__call__(self, …)"
-[p-fn]:
-   https://docs.python.org/3/library/functions.html
-   "Python Reference — Built-In Functions"
-
-#### **py** — *Simple function features*
-```{.py include='src/snip-func-feats.py' fromline=7}
-def foo (param):                     #← parameter list.
-    v = "DEF"                        #← local variable.
-    print(f"param={param}, v={v}")
-                                     #← implicit `return None`
-print(callab(foo))                   #→ True
-foo("ABC")                           #← one positional argument.
-foo(param="ABC")                     #← keyword argument call.
-foo.__call__("ABC")                  #← long way to call `foo`.
-```
-```
-param=ABC, v=DEF
-param=ABC, v=DEF
-param=ABC, v=DEF
-```
-
-Some functions prohibit passing *keyword arguments*, which is Python's terminology for ‘[named parameters][w-named-parms]’, although we prefer the term ‘named arguments’. For the above **foo** function, the three calls are all equivalent.
-
-[w-named-parms]:
-   https://en.wikipedia.org/wiki/Named_parameter
-   "Wikipedia — Named Parameters"
 
 # Function Returns
 
@@ -795,6 +744,58 @@ And that is how scope works in Python: nested dictionary lookups, which may requ
 # Function Objects
 
 Functions are ‘[first-class citizens][wp-first-class-func]’, which means that functions can be manipulated as value objects, i.e., they can be associated with a name, passed as arguments, returned from functions, stored in sequences, etc. But we can add *attributes* to function *objects*, which is the new topic.
+
+## Callable Objects
+
+Functions are [**callable**][p-fn-callable] [**first-class**][wp-fcf] objects created with the [**def**][p-st-def] keyword. Functions defined inside a class are called *methods*.
+
+[wp-fcf]:
+   https://en.wikipedia.org/wiki/First-class_function
+   "Wikipedia — First-class functions"
+
+Ultimately, a function is an *object* that is [**callable**][p-fn-callable]. This ‘callable value’ can be associated with an ‹*ident*›ifier, which is what [**def**][p-st-def] does. It can be stored in sequences, passed as argument, or returned from functions… just like you can do with *any* value of *any* type; in other words: **any** ‹*expr*›ession.
+
+Technically, a callable object will have a [**\_\_call\_\_**][p-dm-call] method, which is implicitly called when you call the ‹*object*› using ‘normal’ syntax. For methods, this means:
+
+&nbsp;&nbsp;&nbsp;&nbsp; ‹*object*›**(** ‹*args*› **)** &nbsp;&nbsp; ≡ &nbsp;&nbsp; ‹*object*›**.\_\_call\_\_(** ‹*object*›**,** ‹*args*› **)**
+
+For [built-in][p-fn] and [user-defined][p-st-def] functions, this becomes:
+
+&nbsp;&nbsp;&nbsp;&nbsp; ‹*ident*›**(** ‹*args*› **)** &nbsp;&nbsp; ≡ &nbsp;&nbsp; ‹*ident*›**.\_\_call\_\_(**‹*args*› **)**
+
+[p-fn-callable]:
+   https://docs.python.org/3/library/functions.html#callable
+   "Python Reference — Built-In Functions # callable()"
+[p-dm-call]:
+   https://docs.python.org/3/reference/datamodel.html#object.__call__
+   "Python Reference — Data Model # ‹obj›.__call__(self, …)"
+[p-fn]:
+   https://docs.python.org/3/library/functions.html
+   "Python Reference — Built-In Functions"
+
+#### **py** — *Simple function features*
+```{.py include='src/snip-func-feats.py' fromline=7}
+def foo (param):                     #← parameter list.
+    v = "DEF"                        #← local variable.
+    print(f"param={param}, v={v}")
+                                     #← implicit `return None`
+print(callab(foo))                   #→ True
+foo("ABC")                           #← one positional argument.
+foo(param="ABC")                     #← keyword argument call.
+foo.__call__("ABC")                  #← long way to call `foo`.
+```
+```
+param=ABC, v=DEF
+param=ABC, v=DEF
+param=ABC, v=DEF
+```
+
+Some functions prohibit passing *keyword arguments*, which is Python's terminology for ‘[named parameters][w-named-parms]’, although we prefer the term ‘named arguments’. For the above **foo** function, the three calls are all equivalent.
+
+[w-named-parms]:
+   https://en.wikipedia.org/wiki/Named_parameter
+   "Wikipedia — Named Parameters"
+
 
 ## Function Dictionaries
 
