@@ -4,7 +4,7 @@ Functions are callable objects that accept input arguments, perform specific ope
 
 Functions are created with the [**def** keyword][p-st-def], with a name (‹*ident*›ifier), followed by parentheses enclosing a optional argument list (‹*args*›), followed by a ‹*block*›, which constitutes the ‘body’ of the function.
 
-Just like assignment, [**def**][p-st-def] creates a name, and associates that name with the code ‘value’. Multiple names can reference the same function, just like multiple names can store references to the same list, tuple, dictionary, etc.
+Like [assignment][p-st-assign], [**def**][p-st-def] creates a name, and associates that name with the code ‘value’. Multiple names can reference the same function, just like multiple names can store references to the same list, tuple, dictionary, etc.
 
 A function's ‹*block*› must contain at least one statement, even if it is just a null statement ([**pass**][p-st-pass]).
 
@@ -92,9 +92,9 @@ print(foo.__doc__) ; help(foo)
 print(str.__doc__, "\n", len.__doc__)   #← manual way.
 help(str) ; help(len)                   #← better way.
 
-import math
-print(math.__doc__)                     #← manual way.
-help(math)                              #← better way.
+import math                             #← for `sin` function.
+print(math.sin.__doc__)                 #← manual way.
+help(math.sin)                          #← better way.
 ```
 
 To get documentation for a ‹*module*› and all its classes and functions, use [**pydoc**][p-lib-pydoc]:
@@ -127,13 +127,13 @@ See [Sphinx][sphinx-home] for further conventions on documenting Python code.
    https://en.wikipedia.org/wiki/Test-driven_development
    "Wikipedia — Test-Driven Development"
 
-# Function Returns
+## Function Returns
 
-All functions, return exactly one *result*. By default, functions return [**None**][p-lit-none]. You control return results with ‘[**return**][p-st-return] ‹*expr*›’.
+All functions return exactly one *result*. Functions return [**None**][p-lit-none] by default. You control return results with ‘[**return**][p-st-return] ‹*expr*›’, though the ‹*expr*›ession is optional, in which case Python inserts [**None**][p-lit-none].
 
-Functions without explicit [**return**][p-st-return] statements, return [**None**][p-lit-none] automatically. Multiple [**return**][p-st-return] statements may appear in a function, as long as you remember that no further code in the function will execute — it is an execution transfer statement, just like [**break**][p-st-break] and [**continue**][p-st-cont].
+Multiple [**return**][p-st-return] statements may appear in a function, as long as you remember that no further code in the function will execute — it is an execution transfer statement, just like [**break**][p-st-break] and [**continue**][p-st-cont].
 
-A function can return anything it likes. It can even return different types at different times, as long as the caller can ‘handle’ it. A [**return**][p-st-return] statement without an ‹*expr*› is also legal.
+A function can return an ‹*expr*›ession of any ‹*type*›. It can even return different ‹*type*›s at different times, as long as the caller can ‘handle’ it.
 
 #### **py** — *Function returning a result*
 ```py
@@ -148,7 +148,7 @@ result = foo()
 print(result, end=', '); print(foo())    #→ 42, 42
 ```
 
-Wherever the function **foo** is called, the call expression will *result* in whatever the function [**return**][p-st-return]ed. You do not necessarily have to assign its return value to a variable, unless you want to save it for later use, which is very common.
+Wherever the function **foo** is called, the call expression will *result* in whatever the function [**return**][p-st-return]ed. You do not necessarily have to assign its return value to a variable, unless you want to save it for later use.
 
 A function that has multiple [**return**][p-st-return] statements is shown below. For variety, it takes an argument, but that is not relevant to the topic. Notice the use of the [**is** operator][p-op-is] to test the [**type**][p-fn-type] of the argument.
 
@@ -171,7 +171,6 @@ print("1)", hoo(123))   ;  print("2)", hoo(param=123))
 print("3)", hoo(1.23))  ;  print("4)", hoo(param=1.23)) 
 print("5)", hoo("ABC")) ;  print("6)", hoo(param="ABC"))
 ```
-
 ```
 1) It's an integer!
 2) It's an integer!
@@ -535,9 +534,11 @@ This is really rather tricky and specialised, since it ‘fine-tunes’ the *des
 
 # Function Scope
 
-A function ‘body’ is a ‹*block*›, which is a *nested scope*. It is nested inside another scope, often the global scope, which is the area outside of other blocks (no indentation at all). 
+A function ‘body’ is a ‹*block*›, which is a *nested scope* within an *outer* scope. Python's [scope][w-scope] implementation is called *lexical scoping*, or *static scoping*, documented under [Naming and Binding][p-exm-naming] and the [tutorial][p-tut-scopes]. Python is not a block-scoped language.
 
-Names created in a nested scope, are only visible in that scope, and in scopes nested within it. When a name is referenced, Python looks for the name starting in the current scope, then looking upwards to the next higher scope, and so on, until it reaches the global scope. If it cannot find it there, it will look in its list of [built-in][p-lib-builtin] names.
+A function's scope is always nested inside another scope, often the global scope, which is the area outside of other blocks (no indentation at all). 
+
+Names created in a nested scope, are only visible in that scope, and in deeper nested scopes. When an ‹*ident*›ifier is referenced, Python looks for the name starting in the current scope, then looking upwards to the next higher scope, and so on, until it reaches the global scope. If it cannot find it there, it will look in its list of [built-in][p-lib-builtin] names.
 
 We can create ‘local names’ using any of the normal ‘name-creation statements’: [assignment][p-st-assign], [**def**][p-st-def], and [**class**][p-st-class]. This means we can have local variables, local functions, and local types (classes).
 
@@ -550,6 +551,12 @@ We can create ‘local names’ using any of the normal ‘name-creation stateme
 [p-st-assign]:
    https://docs.python.org/3/reference/simple_stmts.html#assignment-statements
    "Python Reference — Simple Statements # 7.2 Assignment Statements"
+[p-exm-naming]:
+   https://docs.python.org/3/reference/executionmodel.html#naming-and-binding
+   "Python Reference — Execution Model # 4.2 Naming and Binding"
+[p-tut-scopes]:
+   https://docs.python.org/3/tutorial/classes.html#python-scopes-and-namespaces
+   "Python Tutorial — Classes # Scopes and Namespaces"
 
 ## Local Names
 
@@ -796,10 +803,9 @@ Some functions prohibit passing *keyword arguments*, which is Python's terminolo
    https://en.wikipedia.org/wiki/Named_parameter
    "Wikipedia — Named Parameters"
 
-
 ## Function Dictionaries
 
-A function is ‘special kind of a class’ object; each function has its own attribute dictionary, which is how Python implements scope. Only functions and classes have scope, unlike language like the C-family where a compound statement block also forms a scope.
+A function is ‘special kind of a class’ object; each function has its own attribute dictionary (**\_\_dict\_\_**), which is how Python implements [scope][w-scope]. Only functions and classes have scope, unlike language like the C-family where a compound statement block also forms a scope.
 
 Furthermore, you can add attributes to any function object, which will act much like `static` variables in the C-type languages. They are not scoped to the function, and are globally accessible. And unlike local variables, they will remain allocated, even after the function has returned.
 
@@ -847,6 +853,114 @@ print("8) func.counter =", func.counter)
 ```
 
 This can clearly be abused, so use this feature sparingly.
+
+[w-scope]:
+   https://en.wikipedia.org/wiki/Scope_(computer_science)
+   "Wikipedia — Scope (computer science)"
+
+## Function Attributes
+
+The objects of many types, can have *attributes*. Depending on the type, these attributes (names) can be created and removed arbitrarily. This is also true for functions. Consider the following code:
+
+#### **py** — *Simple function definition with code that attaches an attribute*
+```py
+def func(arg):
+   print("arg = {}".format(arg))
+
+func(123)                     #→ arg = 123
+func.X = 234                  #← make `X` a `func` attribute.
+
+print(getattr(func, 'X'))     #← get value of `X` attribute.
+print("func.X =", func.X)
+
+setattr(func, 'X', 345)       #← new value for `X` attribute.
+func.X = 345                  #← shorthand for above.
+
+print("func.X =", func.X)              #→ funx.X = 345
+print("func.X =", getattr(func, 'X'))  #→ funx.X = 345
+
+del func.X                    #←remove (delete) `X` attribute.
+```
+
+There are three built-in functions that can deal with attributes: [**getattr**][p-fn-getattr] (get value of attribute, which is what ‘**.**’ does), [**`setattr`**][p-fn-setattr] (which is what the equal sign does) and [**`hasattr`**][p-fn-hasattr] (which can check if an attribute exists on an object).
+
+Clearly this should be used with care; we introduce it here simply as a concept that is prevalent in Python, *especially* when we get to classes. But we can start by experimenting with attributes on functions.
+
+A function's code can use its own attributes. Below we wrote an ‘enhanced’ **func** that checks if it has an **X** attribute, and then also prints that out:
+
+#### **py** — *Function that uses its own attribute*
+```{.py}
+def func(arg):
+   print(f"arg = {arg}")
+   if hasattr(func, "X"):
+      print("func.X =", func.X)
+
+func(123)                     #→ arg = 123
+func.X = 234                  #← create `X` as `func` attrib.
+
+func("ABC")                   #→ arg = ABC \n func.X = 234
+```
+
+We could make the function delete the **X** attribute after printing or using the value it references.
+
+A good use for function attributes could be a cache for previous results, so that in expensive (slow) functions, we do not have to recalculate results if already cached. This technique is called [memoization][w-memoize].
+
+#### **py** — *Memoize results in expensive function*
+```py
+def slow_func(x):
+   if not hasattr(slow_func, "cache"):
+      slow_func.cache = {}
+   if x not in slow_func.cache:
+     slow_func.cache[x] = x ** 2   #← ‘slow’ code.
+   return slow_func.cache[x]
+
+print(slow_func(5))                #→ 25
+print(slow_func.cache)             #→ {5: 25}
+```
+
+Another use might be to keep track of number of calls to a function and the cumulative time it took to perform the actions in the function. It could be made re-usable as a decorator, as we have done with **track_stats** below:
+
+#### **py** — *Function timer attribute*
+```py
+import time
+
+def track_stats(f):
+
+   def wrapper(*args, **kwargs):
+      start = time.perf_counter()
+      result = f(*args, **kwargs)
+      stop = time.perf_counter()
+      wrapper.calls += 1
+      wrapper.times += stop - start
+      return result
+
+   wrapper.calls = 0
+   wrapper.times = 0
+   return wrapper
+
+@track_stats
+def square(x):
+    return x ** x
+
+for i in range(500):
+    print(square(i))
+
+print(square.calls)           #→ 500
+print(square.times * 1000)    #→ ‹time› in ms.
+```
+
+The **track_stats** function can be applied as decorator to any function.
+
+[p-fn-getattr]:
+   https://docs.python.org/3/library/functions.html#getattr
+   "Python Reference — Built-in Functions — getattr()"
+[p-fn-setattr]:
+   https://docs.python.org/3/library/functions.html#setattr
+   "Python Reference — Built-in Functions — setattr()"
+[p-fn-hasattr]:
+   https://docs.python.org/3/library/functions.html#hasattr
+   "Python Reference — Built-in Functions — setattr()"
+
 
 ## Function Factories
 
@@ -1466,109 +1580,6 @@ for number in fibonacci_seq:
 
 The above solutions uses recursion, memoization and a decorator (**@memoize**).
 -->
-
-# Function Attributes
-
-The objects of many types, can have *attributes*. Depending on the type, these attributes (names) can be created and removed arbitrarily. This is also true for functions. Consider the following code:
-
-#### **py** — *Simple function definition with code that attaches an attribute*
-```py
-def func(arg):
-   print("arg = {}".format(arg))
-
-func(123)                     #→ arg = 123
-func.X = 234                  #← make `X` a `func` attribute.
-
-print(getattr(func, 'X'))     #← get value of `X` attribute.
-print("func.X =", func.X)
-
-setattr(func, 'X', 345)       #← new value for `X` attribute.
-func.X = 345                  #← shorthand for above.
-
-print("func.X =", func.X)              #→ funx.X = 345
-print("func.X =", getattr(func, 'X'))  #→ funx.X = 345
-
-del func.X                    #←remove (delete) `X` attribute.
-```
-
-There are three built-in functions that can deal with attributes: [**getattr**][p-fn-getattr] (get value of attribute, which is what ‘**.**’ does), [**`setattr`**][p-fn-setattr] (which is what the equal sign does) and [**`hasattr`**][p-fn-hasattr] (which can check if an attribute exists on an object).
-
-Clearly this should be used with care; we introduce it here simply as a concept that is prevalent in Python, *especially* when we get to classes. But we can start by experimenting with attributes on functions.
-
-A function's code can use its own attributes. Below we wrote an ‘enhanced’ **func** that checks if it has an **X** attribute, and then also prints that out:
-
-#### **py** — *Function that uses its own attribute*
-```{.py}
-def func(arg):
-   print(f"arg = {arg}")
-   if hasattr(func, "X"):
-      print("func.X =", func.X)
-
-func(123)                     #→ arg = 123
-func.X = 234                  #← create `X` as `func` attrib.
-
-func("ABC")                   #→ arg = ABC \n func.X = 234
-```
-
-We could make the function delete the **X** attribute after printing or using the value it references.
-
-A good use for function attributes could be a cache for previous results, so that in expensive (slow) functions, we do not have to recalculate results if already cached. This technique is called [memoization][w-memoize].
-
-#### **py** — *Memoize results in expensive function*
-```py
-def slow_func(x):
-   if not hasattr(slow_func, "cache"):
-      slow_func.cache = {}
-   if x not in slow_func.cache:
-     slow_func.cache[x] = x ** 2   #← ‘slow’ code.
-   return slow_func.cache[x]
-
-print(slow_func(5))                #→ 25
-print(slow_func.cache)             #→ {5: 25}
-```
-
-Another use might be to keep track of number of calls to a function and the cumulative time it took to perform the actions in the function. It could be made re-usable as a decorator, as we have done with **track_stats** below:
-
-#### **py** — *Function timer attribute*
-```py
-import time
-
-def track_stats(f):
-
-   def wrapper(*args, **kwargs):
-      start = time.perf_counter()
-      result = f(*args, **kwargs)
-      stop = time.perf_counter()
-      wrapper.calls += 1
-      wrapper.times += stop - start
-      return result
-
-   wrapper.calls = 0
-   wrapper.times = 0
-   return wrapper
-
-@track_stats
-def square(x):
-    return x ** x
-
-for i in range(500):
-    print(square(i))
-
-print(square.calls)           #→ 500
-print(square.times * 1000)    #→ ‹time› in ms.
-```
-
-The **track_stats** function can be applied as decorator to any function.
-
-[p-fn-getattr]:
-   https://docs.python.org/3/library/functions.html#getattr
-   "Python Reference — Built-in Functions — getattr()"
-[p-fn-setattr]:
-   https://docs.python.org/3/library/functions.html#setattr
-   "Python Reference — Built-in Functions — setattr()"
-[p-fn-hasattr]:
-   https://docs.python.org/3/library/functions.html#hasattr
-   "Python Reference — Built-in Functions — setattr()"
 
 # Function Decorators
 
