@@ -8,7 +8,7 @@ Just like assignment, [**def**][p-st-def] creates a name, and associates that na
 
 A function must have at least one statement, even if it is just a null statement: [**pass**][p-st-pass].
 
-#### **Syntax** — *Function Definition Syntax*
+#### **Syntax** — *Function Definition*
 
 &nbsp;&nbsp;&nbsp;&nbsp; [**def**][p-st-def] ‹*ident*› **(** [ ‹*args*› ] **):**  
 &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; **"""** ‹*[docstring][p-gl-docstring]*› **"""**  
@@ -18,6 +18,10 @@ A function must have at least one statement, even if it is just a null statement
 &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; **"""** ‹*[docstring][p-gl-docstring]*› **"""**  
 &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; ‹*block*›  
 &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; [**return**][p-st-return] [ ‹*expr*› ]
+
+&nbsp;&nbsp;&nbsp;&nbsp; [**def**][p-st-def] ‹*ident*› **(** [ ‹*args*› ] **):** ‹*statement*›
+
+&nbsp;&nbsp;&nbsp;&nbsp; [**def**][p-st-def] ‹*ident*› **(** [ ‹*args*› ] **):** [**return**][p-st-return] [ ‹*expr*› ]
 
 Unfortunately, Python does not *require* a [docstring][w-docstr], but it should be considered mandatory, and represents good programming practice when present.
 
@@ -580,61 +584,6 @@ This is really rather tricky and specialised, since it ‘fine-tunes’ the *des
    https://peps.python.org/pep-0570/
    "PEP 570 — Python Positional-Only Parameters"
 
-# Function Object Attributes
-
-Functions are ‘[first-class citizens][wp-first-class-func]’, which means that functions can be manipulated as value objects, i.e., they can be associated with a name, passed as arguments, returned from functions, stored in sequences, etc. But we can add *attributes* to function *objects*, which is the new topic.
-
-## Function Dictionaries
-
-A function is ‘special kind of a class’ object; each function has its own attribute dictionary, which is how Python implements scope. Only functions and classes have scope, unlike language like the C-family where a compound statement block also forms a scope.
-
-Furthermore, you can add attributes to any function object, which will act much like `static` variables in the C-type languages. They are not scoped to the function, and are globally accessible. And unlike local variables, they will remain allocated, even after the function has returned.
-
-#### **py** — *Adding attributes to functions*
-```py
-def func (param):
-   """
-   Function with an attribute that remains with the function.
-   It will add the attribute itself, if not set by its users.
-   """
-   if not hasattr(func, 'counter'):
-      func.counter = 0
-   else:
-      func.counter += 1
-   print("func({p})... {c}".format(p = param, c = func.counter))
-   if hasattr(func, 'other'):
-      print("   other attribute =", func.other)
-      del func.other
-
-print("1)", end=" ");   func("ABC")
-print("2)", end=" ");   func("DEF")
-print("3)", end=" ");   func("GHI")
-
-func.other = "Randomly added by code"
-func.counter = 100
-print("4)", end=" ");   func("JKL")
-print("5)", end=" ");   func("MNO")
-print("6)", end=" ");   func("PQR")
-
-func.other = "Recreated"
-print("7)", end=" ");   func("STU")
-print("8) func.counter =", func.counter)
-```
-```
-1) func(ABC)... 0
-2) func(DEF)... 1
-3) func(GHI)... 2
-4) func(JKL)... 101
-   other attribute = Randomly added by code
-5) func(MNO)... 102
-6) func(PQR)... 103
-7) func(STU)... 104
-   other attribute = Recreated
-8) func.counter = 104
-```
-
-This can clearly be abused, so use this feature sparingly.
-
 # Function Scope
 
 A function ‘body’ is a ‹*block*›, which is a *nested scope*. It is nested inside another scope, often the global scope, which is the area outside of other blocks (no indentation at all). 
@@ -843,7 +792,62 @@ And that is how scope works in Python: nested dictionary lookups, which may requ
    https://docs.python.org/3/reference/simple_stmts.html#the-nonlocal-statement
    "Python Reference — Simple Statements # 7.13 The nonlocal Statement"
 
-# Function Factories
+# Function Objects
+
+Functions are ‘[first-class citizens][wp-first-class-func]’, which means that functions can be manipulated as value objects, i.e., they can be associated with a name, passed as arguments, returned from functions, stored in sequences, etc. But we can add *attributes* to function *objects*, which is the new topic.
+
+## Function Dictionaries
+
+A function is ‘special kind of a class’ object; each function has its own attribute dictionary, which is how Python implements scope. Only functions and classes have scope, unlike language like the C-family where a compound statement block also forms a scope.
+
+Furthermore, you can add attributes to any function object, which will act much like `static` variables in the C-type languages. They are not scoped to the function, and are globally accessible. And unlike local variables, they will remain allocated, even after the function has returned.
+
+#### **py** — *Adding attributes to functions*
+```py
+def func (param):
+   """
+   Function with an attribute that remains with the function.
+   It will add the attribute itself, if not set by its users.
+   """
+   if not hasattr(func, 'counter'):
+      func.counter = 0
+   else:
+      func.counter += 1
+   print("func({p})... {c}".format(p = param, c = func.counter))
+   if hasattr(func, 'other'):
+      print("   other attribute =", func.other)
+      del func.other
+
+print("1)", end=" ");   func("ABC")
+print("2)", end=" ");   func("DEF")
+print("3)", end=" ");   func("GHI")
+
+func.other = "Randomly added by code"
+func.counter = 100
+print("4)", end=" ");   func("JKL")
+print("5)", end=" ");   func("MNO")
+print("6)", end=" ");   func("PQR")
+
+func.other = "Recreated"
+print("7)", end=" ");   func("STU")
+print("8) func.counter =", func.counter)
+```
+```
+1) func(ABC)... 0
+2) func(DEF)... 1
+3) func(GHI)... 2
+4) func(JKL)... 101
+   other attribute = Randomly added by code
+5) func(MNO)... 102
+6) func(PQR)... 103
+7) func(STU)... 104
+   other attribute = Recreated
+8) func.counter = 104
+```
+
+This can clearly be abused, so use this feature sparingly.
+
+## Function Factories
 
 Functions that return functions, are often called function *factories* — this is not a syntax, just a common phrases meaning ‘functions that return other functions’. It is immaterial whether the function returned, is a global function, or a local function.
 
@@ -883,7 +887,7 @@ F1() called. f() returned: 111
 
 It might not seem useful, and the example above does not prove that it can be a useful technique, because we are focussed firstly on the fact that we *can* return functions.
 
-# Passing Functions
+## Passing Functions
 
 Similarly, we could pass functions as arguments. When a function is passed as argument, it is often abstractly called a *callback* function, or a *plugin* function. The following example may not be useful in a practical sense, but does show that you *can* pass functions.
 
@@ -1023,6 +1027,31 @@ print(f"2) Sum = {answer}")
    https://docs.python.org/3/library/multiprocessing.html?highlight=multiprocessing
    "Python Library — multiprocessing Module"
 
+## Function Factories
+
+Functions that return inner functions are often called *function factories*. Closures are very common in creating *specialised* functions, where the ‘outer’ function (the function factory), is passed one or more arguments, which are referenced in the ‘inner’ function's body, forming a closure.
+
+By passing different arguments to such a factory function, it can logically generate different functions.
+
+#### **py** — *Multiplication factory function*
+```py
+def multiply_factory (multiplier):
+   def multiply_worker (multiplicant):
+      return multiplicant * multiplier
+   return multiply_worker
+
+times_two = multiply_factory(2)
+answer = times_two(3);     print(answer)    #→ 6
+answer = times_two(9);     print(answer)    #→ 18
+
+times_2p5 = multiply_factory(2.5)
+answer = times_2p5(3);     print(answer)    #→ 7.5
+answer = times_2p5(33);    print(answer)    #→ 82.5
+```
+
+The **multiply_factory** function thus returns ‘worker’ functions that can multiply any argument by the **multiplier** passed during the factory call. They are effectively custom functions that, once defined, will always to the same job, but not necessarily the same job as their ‘co-workers’.
+
+
 # Argument Unpacking
 
 Sometimes we have values in [**list**][p-fn-list]s or [**dict**][p-fn-dict]ionaries, where we want to pass their *items* as arguments to functions. Python provides a special syntax for *list argument unpacking* and *dictionary argument unpacking*.
@@ -1074,7 +1103,7 @@ a = '11'; b = '22'; c = '22'
 
 List argument unpacking has no relationship with regard to how the parameters of a function were defined, as long as the unpacking matches the function's expectations.
 
-## Dictionary Argument Unpacking
+### Dictionary Argument Unpacking
 
 By the same token, assume you have a function like [**seven**](#py--function-with-keyword-dictionary-parameter) above, which is defined to take a *dictionary parameter*. And assume you have a dictionary like **D** below:
 
@@ -1223,30 +1252,6 @@ outer(3)(4) = 24
 
 If **inner** did not reference any **outer** names, it would not be a closure. This **inner** function referenced two names of the **outer** function, but that does not make it any more, or any less of a closure. There is no *degree* of closure.
 
-### Function Factories
-
-Functions that return inner functions are often called *function factories*. Closures are very common in creating *specialised* functions, where the ‘outer’ function (the function factory), is passed one or more arguments, which are referenced in the ‘inner’ function's body, forming a closure.
-
-By passing different arguments to such a factory function, it can logically generate different functions.
-
-#### **py** — *Multiplication factory function*
-```py
-def multiply_factory (multiplier):
-   def multiply_worker (multiplicant):
-      return multiplicant * multiplier
-   return multiply_worker
-
-times_two = multiply_factory(2)
-answer = times_two(3);     print(answer)    #→ 6
-answer = times_two(9);     print(answer)    #→ 18
-
-times_2p5 = multiply_factory(2.5)
-answer = times_2p5(3);     print(answer)    #→ 7.5
-answer = times_2p5(33);    print(answer)    #→ 82.5
-```
-
-The **multiply_factory** function thus returns ‘worker’ functions that can multiply any argument by the **multiplier** passed during the factory call. They are effectively custom functions that, once defined, will always to the same job, but not necessarily the same job as their ‘co-workers’.
-
 # Recursion
 
 Python supports [recursion][w-recursion], which means a function can call itself. Any recursive algorithm can be written iteratively (with loops) instead, making recursion optional. Nevertheless, some algorithms lends itself more ‘elegantly’ to a recursive solution.
@@ -1364,7 +1369,7 @@ print()
 11 22 33 44 55
 ```
 
-Here is another example using a generator to calculate [fibonacci numbers][w-fibonacci] given a **first** and **last** arguments. For example, if **first** is **3**, it means the 3rd number in the sequence, and a **last** value of **10**, would mean the 10th number in the sequence. For good measure, we use also use a nested function: **nth_fibonacci** using [Binet's formula].
+Here is another example using a generator to calculate [fibonacci numbers][w-fibonacci] given a **first** and **last** arguments. For example, if **first** is **3**, it means the 3rd number in the sequence, and a **last** value of **10**, would mean the 10th number in the sequence. For good measure, we use also use a nested function: **nth_fibonacci** using [Binet's formula][w-fibo-binet].
 
 #### **py** — *Fibonacci sequence with a generator*
 ```py
@@ -1671,7 +1676,7 @@ Functions can be decorated multiple times, even with the same decorator:
 &nbsp;&nbsp;&nbsp;&nbsp; **def** ‹*ident*›**(** ‹*args*› **)**<br/>
 &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; ···
 
-Here is a simple **decorator** function applied multiple times:
+A decorator must appear on a line by itself, but may be followed by a comment. Here is a simple **decorator** function applied multiple times:
 
 #### **py** — *Multiple decorations on one function*
 ```py
@@ -1704,7 +1709,7 @@ once = decorate(decorate(once)) ; once()
 <decoration> <decoration> <decoration> once()
 ```
 
-The last statement ‘re-decorated’ **once** two more times, without using the special **@**‹*decorator*› syntax. After this, **once** has the same behaviour as **thrice**.
+The last statement ‘redecorated’ the **once** function two more times, without using the special **@**‹*decorator*› syntax. After this, **once** has the same behaviour as **thrice**.
 
 Python provides a number functions designed as decorators, for example [**property**][p-fn-property], [**staticmethod**][p-fn-staticmethod], [**classmethod**][p-fn-classmethod], and several in the [**functools**][p-lib-functools] module.
 
