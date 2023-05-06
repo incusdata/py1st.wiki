@@ -889,7 +889,7 @@ Clearly this should be used with care; we introduce it here simply as a concept 
 A function's code can use its own attributes. Below we wrote an ‘enhanced’ **func** that checks if it has an **X** attribute, and then also prints that out:
 
 #### **py** — *Function that uses its own attribute*
-```{.py}
+```py
 def func(arg):
    print(f"arg = {arg}")
    if hasattr(func, "X"):
@@ -1010,8 +1010,8 @@ Similarly, we could pass functions as arguments. When a function is passed as ar
 ```py
 def TakeFunc (parm):
    """
-   Function expecting to be passed a function as `parm`. It will simply
-   call the function passed.
+   Function expecting to be passed a function as `parm`. It will
+   simply call the function passed.
    """
    print('TakeFunc() calling `parm`... ', end='')
    parm()
@@ -1062,11 +1062,11 @@ def twice (x): return x * 2
 def odd (x):   return x % 2 != 0
 
 data = [1, 2, 3, 4]
-result = list(map(twice, data))        #←“map `twice` onto `data`” &
-print("1)", result)                    # convert to a `list`.
+result = list(map(twice, data))     #←“map `twice` onto `data`” &
+print("1)", result)                 # convert to a `list`.
 
-result = list(filter(odd, data))       #←“filter on odd values” &
-print("2)", result)                    # convert to a `list`.
+result = list(filter(odd, data))    #←“filter on odd values” &
+print("2)", result)                 # convert to a `list`.
 ```
 ```
 1) [2, 4, 6, 8]
