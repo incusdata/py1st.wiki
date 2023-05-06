@@ -489,8 +489,9 @@ Sometimes you may want to represent special characters inside a string that has 
 
 Inside string literals, the backslash character (**\\**) has special meaning. One consequence of this, is that you must write two backlashes to get *one* backslash stored. Following the backslash, can be one of several predefined characters, or an [ASCII code][w-ascii] code (compatible with corresponding Unicode codes).
 
-| esc        | description |
-|:-----------|:------------|
+#### Table: Escape Sequences
+| esc        | description                                      |
+|:-----------|:-------------------------------------------------|
 | **\\**‹NL› | Line continuation |
 | **\\\\**   | Single backslash |
 | **\\'**    | Useful inside '…' |
@@ -502,9 +503,18 @@ Inside string literals, the backslash character (**\\**) has special meaning. On
 | **\r**     | ‹CR› carriage return character (code 13) |
 | **\t**     | ‹TAB›/‹HT› horizontal tab character (code 9) |
 | **\v**     | ‹VT› vertical tab character (code 11) |
-| <strong>\\</strong>nnn  | nnn ← octal character code |
-| **\x**nn   | nn ← hexadecimal character code |
+| <strong>\\</strong>ooo  | ooo ← octal character code |
+| **\x**hh   | hh ← hexadecimal character code |
+| **\u**hhhh | hhhh ← hexadecimal 2-byte Unicode code |
+| **\U**hhhhhhhh | hhhhhhhh hexadecimal 4-byte Unicode code |
+| **\N{**‹*name*›**}** | Unicode character ‹*name*› |
 
+The escape sequences using character codes, must have leading zeros so that the value is either 2 digits (**\x**), 4 digits (**\u**) or 8 digits (**\U**).
+
+#### **py** — *Character code escapes*
+```py
+>> print("\101 \x41 \u0041 \U00000041")  #→ A A A A
+```
 
 ### Unicode Escapes
 

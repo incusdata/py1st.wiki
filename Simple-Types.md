@@ -364,6 +364,7 @@ Note that **"123"** has type [**str**][p-fn-str]ing, and **123** has type [**int
 >> 123 * 2              #→ 246      — int * int ≡ multiplication
 >> int("123") * 2       #→ 246      — int * int ≡ multiplication
 >> "123" * 2            #→ 123123   — str * int ≡ string repetition
+>> 2 * "123"            #→ 123123   — int * str ≡ string repetition
 ```
 
 If the string representation of the argument is in base 2 (binary), you must pass a [**base**](##) argument ([**2**](##)). Similar for base 8 (octal), and base 16 (hexadecimal). The literal prefixes are not necessary, but allowed:
@@ -378,7 +379,7 @@ If the string representation of the argument is in base 2 (binary), you must pas
 
 You can pass arguments as a single ‹*expr*›ession, or by naming the argument, using the name of the parameter as documented — Python call this ‘keyword argument’ syntax. There is a reason for this naming, but is unfortunately not readily apparent from above. Just try to remember that inside a function call operator, something like ‘**base=16**’, is called a *keyword argument*.
 
-&nbsp;&nbsp;&nbsp;&nbsp; ‹*func*› **(** ‹*parm-name*›**`=`**‹*expr*› **`)`** &nbsp;&nbsp; ← keyword argument
+&nbsp;&nbsp;&nbsp;&nbsp; ‹*func*› **(** ‹*parm-name*›**=**‹*expr*› **)** &nbsp;&nbsp; ← keyword argument
 
 [p-fn-int]:
    https://docs.python.org/3/library/functions.html#int 
@@ -418,6 +419,9 @@ Most of the functions in the standard [**math** module][p-lib-math] has many fun
 
 We shall see a lot more of [**float**][p-fn-float] later.
 
+[w-float]:
+   https://en.wikipedia.org/wiki/Floating-point_arithmetic
+   "Wikipedia — Floating-Point Arithmetic"
 [p-tp-float-hex]:
    https://docs.python.org/3/library/stdtypes.html#float.hex
    "Python Standard Types — float # hex()"
@@ -519,7 +523,7 @@ The [‹*str*›**.format**][p-tp-str-fmt] allows us to [format][p-strfmt-stx] s
 
 ### Printf-Style
 
-The **`%`** overloaded operator is inspired by the C [**printf**][w-c-printf]. A ‘format string’ contains ‘placeholders’ starting with the percentage sign. Following the **%**, are *format specifiers*. The placeholder is replaced with the formatted string representation of an ‹*expr*›ession.
+The **`%`** overloaded operator is inspired by the C [**printf**][w-c-printf] function. A ‘format string’ contains ‘placeholders’ starting with the percentage sign. Following the **%**, are *format specifiers*. The placeholder is replaced with the formatted string representation of an ‹*expr*›ession.
 
 &nbsp;&nbsp;&nbsp;&nbsp;**"**…**%**‹*specifier*›…**"** &nbsp; **%** &nbsp; ‹*expr*›
 
