@@ -13,27 +13,16 @@ if &shortmess =~ 'A'
 else
   set shortmess=aoO
 endif
-badd +486 Home.md
-badd +4 Interactive-Python.md
-badd +1 Literals.md
-badd +152 Types.md
-badd +48 Virtual-Environments.md
-badd +389 Your-PATH.md
+badd +1065 Functions.md
+badd +526 Simple-Types.md
+badd +523 Literals.md
+badd +605 Interactive-Python.md
 argglobal
 %argdel
-$argadd Home.md
-$argadd Interactive-Python.md
-$argadd Literals.md
-$argadd Types.md
-$argadd Virtual-Environments.md
-$argadd Your-PATH.md
-edit Types.md
+$argadd Functions.md
+edit Interactive-Python.md
 argglobal
-if bufexists(fnamemodify("Types.md", ":p")) | buffer Types.md | else | edit Types.md | endif
-if &buftype ==# 'terminal'
-  silent file Types.md
-endif
-balt Your-PATH.md
+balt Literals.md
 setlocal fdm=manual
 setlocal fde=0
 setlocal fmr={{{,}}}
@@ -44,12 +33,12 @@ setlocal fdn=20
 setlocal nofen
 silent! normal! zE
 let &fdl = &fdl
-let s:l = 152 - ((10 * winheight(0) + 15) / 30)
+let s:l = 605 - ((7 * winheight(0) + 15) / 30)
 if s:l < 1 | let s:l = 1 | endif
 keepjumps exe s:l
 normal! zt
-keepjumps 152
-normal! 02|
+keepjumps 605
+normal! 05|
 tabnext 1
 if exists('s:wipebuf') && len(win_findbuf(s:wipebuf)) == 0 && getbufvar(s:wipebuf, '&buftype') isnot# 'terminal'
   silent exe 'bwipe ' . s:wipebuf
@@ -63,7 +52,6 @@ if filereadable(s:sx)
 endif
 let &g:so = s:so_save | let &g:siso = s:siso_save
 set hlsearch
-nohlsearch
 doautoall SessionLoadPost
 unlet SessionLoad
 " vim: set ft=vim :

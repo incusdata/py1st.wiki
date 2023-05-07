@@ -558,7 +558,7 @@ The standard output file is represented by [**sys.stdout**][p-sys.stdout]. You c
 You would rarely, if ever, need to the pass the **flush** keyword argument. The only option is **True** (since the default is **False**). Output is normally automatically flushed at the end of a line at the latest, or before any input.
 
 #### **repl** — *Flush keyword argument*
-```
+```py
 >> print("Hello", flush=True) 
 ```
 
@@ -602,7 +602,7 @@ Strings that ‘look like’ integers can be converted to strings using [**int**
 Until we have discussed exceptions in more depth, you can either ignore the possibility, or use the following pattern:
 
 #### **repl** — *Input error handling pattern*
-```
+```py
 >> import sys
 >> try:
 ··    height = input("Height?: ") #← input `height`.
