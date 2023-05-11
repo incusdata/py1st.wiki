@@ -498,7 +498,7 @@ CallMe.__call__(obj1, "ABC")         #→ CallMe ABC
 CallMe.__call__(obj2, 12345)         #→ CallMe 12345
 ```
 
-This makes Python very flexibly, yet the shorthand syntax forms it provides are terse and obviously preferred. We show the alternatives only as a way to *understand* function calls.
+This makes Python very flexible, yet the shorthand syntax forms it provides are concise and obviously preferred. We show the alternatives only as a way to *understand* the Python function call mechanism.
 
 [p-dm-call]:
    https://docs.python.org/3/reference/datamodel.html#object.__call__
