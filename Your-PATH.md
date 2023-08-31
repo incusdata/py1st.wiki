@@ -163,7 +163,7 @@ Typing **set** with no arguments, will list all the environment variables. Windo
 
 To display the value of the `USERPROFILE` variable (your [home directory][w-home]), you can use:
 
-```
+```sh
 #= cmd
 $> echo %USERPROFILE%
 $> echo "My home directory is %USERPROFILE%"
