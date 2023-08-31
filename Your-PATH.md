@@ -175,7 +175,7 @@ $> for /f "usebackq tokens=*" %A in (`paths.txt`) do @call ^
 $> set "NEWPATH=%NEWPATH:~1%"
 ```
 
-The last four command-lines will load paths listed one per line in a file `paths.txt`, join them together separated by semicolons (`;`), which is then stored in a variable `NEW_PATH`, from which a leading semicolon is finally removed. 
+The last four command-lines will load paths listed one per line in a file `paths.txt`, join them together separated by semicolons (`;`), which is then stored in a variable `NEWPATH`, from which a leading semicolon is finally removed. 
 
 [w-term-emu]:
    https://en.wikipedia.org/wiki/Terminal_emulator
