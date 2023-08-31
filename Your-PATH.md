@@ -2,7 +2,7 @@ The `PATH` environment variable is often the cause of problems for [command-line
 
 # Environment Variables
 
-Every process (program) gets a *copy* of a set of key/value pairs from its parent process, called the [environment][w-envvar]. The parent process of a program like **python**, could be your command-line [shell][w-shell], or a GUI (Graphical User Inteface) shell — it depends from where you launched the Python executable.
+Every process (program) gets a *copy* of a set of key/value pairs from its parent process, called the [environment][w-envvar]. The parent process of a program like **python**, could be your command-line [shell][w-shell], or a GUI (Graphical User Interface) shell — it depends from where you launched the Python executable.
 
 Since a child process gets a *copy*, it cannot modify the parent's environment, nor the environment of any other process running, for that matter.
 
