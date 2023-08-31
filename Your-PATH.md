@@ -188,6 +188,13 @@ The last four command-lines will load paths listed one per line in a file `paths
 
 You can also view environment variables as stored in the [Windows Registry][w-winreg]. On your Start Menu, search for ‘**Edit environment variables for your account**’. This will bring up a [dialog box][w-dialog] showing two lists. The upper list consists of variables for yourself, and the lower box shows system environment variables that only users with Administrator privileges can modify.
 
+Alternatively, you can gain access to this ‘Environment Variables’ dialog box from the Command Prompt or PowerShell command line with:
+
+```sh
+#= pwsh/cmd
+$> rundll32.exe sysdm.cpl,EditEnvironmentVariables
+```
+
 You can double-click on any variable to modify its value. That will save modifications in the Registry. For this to have effect, only new programs you open, like a new PowerShell session, will see these modifications. That is because programs generally only read variables from the Registry on startup, and makes a *copy* of it.
 
 | &#x2139;&#xFE0F; NOTE — Windows Registry Variables |
