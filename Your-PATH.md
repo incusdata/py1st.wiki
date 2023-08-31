@@ -409,7 +409,7 @@ $> setx PATH "‹new-path›;%PATH%"
 | :--------------------------------------- |
 | Above, `sp` is an alias for [Set-ItemProperty][pwsh-sp]. All the Windows examples will set the `PATH` in the *user's* registry (HKCU), *not* the System registry (HKLM). To set it system-wide, you need to run the commands in a ‘Run as Administrator’ session, and where appropriate, change `User` to `System`, and `HKCU` to `HKLM`.|
 
-You can of course use the Windows environment variable [editor](#windows-persistence) GUI to modify the `PATH` environment variable stored in the Registry. The interface will show one path per line, which you can move up and down with buttons. It also allows you to edit a single, path or add another path.
+You can of course use the Windows environment variable [editor](#windows-persistence) GUI to modify the `PATH` environment variable stored in the Registry. The interface will show one path per line, which you can move up and down with buttons. It also allows you to edit a single path, or add another path.
 
 [pwsh-sp]:
    https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/set-itemproperty
