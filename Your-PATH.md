@@ -371,7 +371,7 @@ $> $Env:PATH = "‹new-path›;$Env:PATH"
 $> set PATH="‹new-path›;%PATH%"
 ```
 
-In the above example, we added ‹*new-path*› in *front* of all existing paths to ensure that it is search first. To add it at the end, you can do the following:
+In the above example, we added ‹*new-path*› in *front* of all existing paths to ensure that it is searched first. To add it at the end, you can do the following:
 
 [w-cli]:
    https://en.wikipedia.org/wiki/Command-line_interface
