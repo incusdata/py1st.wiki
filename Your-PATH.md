@@ -1,4 +1,4 @@
-The `PATH` environment variable is often the cause of problems for those not overly familiar with the [command-line][w-cli]. Learning how to manage the `PATH` environment variable, is a valuable skill. First, we shall look at environment variables in general, before we tackle `PATH`. Unless you prefer the [TLDR](#path-variable "Too Long/Lazy, Don't/Didn't Read").
+The `PATH` environment variable is often the cause of problems for those not overly familiar with the [command-line][w-cli]. Learning how to manage the `PATH` environment variable, is a valuable skill. First, we shall look at environment variables in general, before we tackle `PATH`. Unless you prefer the [TL;DR](#path-variable "Too Long/Lazy, Don't/Didn't Read").
 
 # Environment Variables
 
