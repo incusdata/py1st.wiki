@@ -522,7 +522,7 @@ Notice how the prompt changes when you are inside the interactive help REPL.
 
 # Text IO
 
-As we have seen Python REPLs will automatically print the results of ‹*expr*›ession statements. This is not always ideal, since we have no control of *how* it outputs the results. Plus, this REPL-only feature does not work in scripts.
+As we have seen Python REPLs will automatically print the results of ‹*expr*›ession statements. This is not always ideal, since we have no control over *how* it outputs the results. Plus, this REPL-only feature does not work in scripts.
 
 
 ## Text Output
