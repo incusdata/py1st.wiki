@@ -384,7 +384,7 @@ The last statement tries to emphasise the fact that all names are stored in a di
 
 | **NOTE** — Namespaces & Scopes |
 |:---------------------|
-| In Python, a dictionary is often used to represent a [namespace][w-namespace], which is a mapping from names to objects. Different dictionaries can represent different namespaces and since dictionaries can contain other dictionaries as values, it is possible to represent nested namespaces. This is how all [scopes][w-scope] work in Python. | 
+| In Python, a dictionary is often used to represent a [namespace][w-namespace]. A dictionary is a mapping from keys (like names), to corresponding values (objects). Different dictionaries can represent different namespaces and since dictionaries can contain other dictionaries as values, it is possible to represent nested namespaces. This is how all [scopes][w-scope] work in Python. | 
 
 [w-ident]:
    https://en.wikipedia.org/wiki/Identifier_(computer_languages)
