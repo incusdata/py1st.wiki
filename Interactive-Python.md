@@ -354,7 +354,7 @@ We strongly recommend you use these augmented assignment statements, since they 
 
 # Identifiers
 
-Formally, we call the names of ‘things’, [identifiers][w-ident]. Anything with a name, must follow identifier [naming rules][p-ref-ident]. Simplified: an ‹*iden*›ifier must start with an alphabetic character, following which can be more alphabetic characters, decimal digits, and underscores.
+Formally, we call the names of ‘things’, [identifiers][w-ident]. Anything with a name, must follow identifier [naming rules][p-ref-ident]. Simplified: an ‹*iden*›ifier must start with an alphabetic character, following which, more alphabetic characters, decimal digits, and underscores can follow, to arbitrary length.
 
 ## Dictionaries
 
