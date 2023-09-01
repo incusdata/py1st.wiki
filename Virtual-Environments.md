@@ -352,7 +352,7 @@ sudo service ssh restart 2>/dev/null
 exec "$@"
 ```
 
-This will give you a setup than the one you will find at GitHub Codespaces. Meaning, you have a Docker image running VSCode in the browser. You can connect to the container using an `ssh` client:
+This will give you a setup much like the one you will find at GitHub Codespaces. Meaning, you have a Docker image running VSCode in the browser. You can connect to the container using an `ssh` client:
 
 ```sh
 #= sh
