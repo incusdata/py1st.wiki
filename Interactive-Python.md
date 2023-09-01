@@ -372,7 +372,7 @@ In the short term, ignore all names starting with double underscores that may be
 
 #### **repl** — *Dictionary inspections*
 ```py
->> dir()                     #←no output barring `__*` names.
+>> dir()                     #←only `__*` names.
 >> X = 123                   #←add `X` to dictionary.
 >> dir()                     #→ ['X']
 >> print( X )                #→ 123
