@@ -555,7 +555,7 @@ The standard output file is represented by [**sys.stdout**][p-sys.stdout]. You c
 >> print("Error", file=sys.stderr)   #← write to sys.stderr.
 ```
 
-You would rarely, if ever, need to the pass the **flush** keyword argument. The only option is **True** (since the default is **False**). Output is normally automatically flushed at the end of a line at the latest, or before any input.
+You would rarely, if ever, need to the pass the **flush** keyword argument. The only viable option is **True** (since the default is **False**). Output is normally automatically flushed at the end of a line at the latest, or before any input.
 
 #### **repl** — *Flush keyword argument*
 ```py
