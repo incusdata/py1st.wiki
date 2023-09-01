@@ -200,7 +200,7 @@ You can run external ‹*command*›s in IPython with ‘**!**‹command›’. 
 A statement in Python is generally terminated by a newline (‹NL›), but there are exceptions as a matter of convenience. Statements are not automatically assumed to be complete under the following conditions:
 
  * Between paired delimiters like **[**…**]**, **(**…**)** and **{**…**}**
- * Between the delimiters of a long or *tripple-quoted* string: **"""**…**"""**, or **'''**…**'''**.
+ * Between the delimiters of a *long*, or *tripple-quoted*, string: **"""**…**"""**, or **'''**…**'''**.
  * After a backslash + newline sequence (**\\**‹N›).
  * After a colon (**:**) as part of statement syntax.
 
