@@ -411,9 +411,9 @@ In Python, each entry in a dictionary not only contains an identifier, but also 
 
 An identifier is effectively just a label for an ‹*object*›. The identifier itself has not type, and is only a *temporary* label for some value. This is very unlike many other programming languages.
 
-The term *variable* is thus a bit of a misnomer in Python. It is a convenient term, but can be misinterpreted. A *variable*, i.e., some ‹*ident*›ifier, as we have seen, is just an entry in a dictionary; all it ‘stores’, is a *references* to some ‹*object*›. We can change the reference, but that is all that can ‘vary’.
+The term *variable* is thus a bit of a misnomer in Python. It is a convenient term, but can be misinterpreted. A *variable*, i.e., some ‹*ident*›ifier, as we have seen, is just an entry in a dictionary; all it ‘stores’, is a *reference* to some ‹*object*›. We can change the reference, but that is all that can ‘vary’.
 
-A ‘variable’ (i.e., a dictionary entry), has no ‹*type*›. The object it currently references, *does* have ‹*type*›. This name is only temporarily associated with or ‘has a reference to’, a value — it can be changed at any time.
+A ‘variable’ (i.e., a dictionary entry), has no ‹*type*›. The object it currently references, *does* have a ‹*type*›. This name is only temporarily associated with or ‘has a reference to’, a value — it can be changed at any time.
 
 #### **repl** — *Named values (identifiers) as variables*
 ```py
@@ -489,9 +489,23 @@ There seems to be no simple way to get a list of [built-in functions][p-fn], but
 >> [f for f in dir(bi) if it.isbuiltin(getattr(bi, f))]
 ```
 
+To inspect the documentation for the [**math** module][p-m-math], as an example, we must first [**import**][p-st-import]. In general terms, the process is:
+
+&nbsp;&nbsp;&nbsp;&nbsp; [**import**][p-st-import]&nbsp; ‹*module*›<br/>
+&nbsp;&nbsp;&nbsp;&nbsp; [**help**][p-fn-help]**(** ‹*module*› **)**<br/>
+
 [p-fn]:
    https://docs.python.org/3/library/functions.html
    "Python — Built-In Functions"
+[p-m-math]:
+   https://docs.python.org/3/library/math.html?highlight=math%20module#module-math
+   "Python — math — Mathematical Functions"
+[p-st-import]:
+   https://docs.python.org/3/reference/simple_stmts.html#import
+   "Python — Reference / 7.11 The import Statement"
+[p-fn-help]:
+   https://docs.python.org/3/library/functions.html#help
+   "Python — Built-In Functions # help"
 
 ## Interactive Help
  
