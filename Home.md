@@ -10,7 +10,7 @@ Python First</a> <!--&#x1F40D;&#x0031;&#xFE0F;&#x20E3; (&#x1F947;)--> Wiki conta
 
 | **LICENSE** — ***Wiki Content*** |
 |:---------------------------------|
-| The contents of this wiki, including images (unless otherwise stated), is licensed under the Creative Commons Attribution-NonCommercial 4.0 International ([CC BY-NC 4.0][ccbyncsa]) license. All source code, example snippets, and programs alike, excluding image sources, are licensed under the MIT No Attribution ([MIT-0][lic-mitzero]) license as in explained in [LICENCE][csc1st-demos-lic]. |
+| The contents of this wiki, including images (unless otherwise stated), is licensed under the Creative Commons Attribution-NonCommercial 4.0 International ([CC BY-NC 4.0][ccbyncsa]) license. All source code, example snippets, and programs alike, excluding image sources, are licensed under the MIT No Attribution ([MIT-0][lic-mitzero]) license.
 
 [ccbyncsa]:
    https://creativecommons.org/licenses/by-nc/4.0/
@@ -18,9 +18,6 @@ Python First</a> <!--&#x1F40D;&#x0031;&#xFE0F;&#x20E3; (&#x1F947;)--> Wiki conta
 [lic-mitzero]:
    https://opensource.org/license/mit-0/
    "Open Source Initiative — MIT No Attribution License"
-[csc1st-demos-lic]:
-   https://github.com/incusdata/csc1st/blob/main/demos/LICENSE
-   "GitHub — Incus Data / C++ First / Demos / LICENSE"
 
 # Things First
 
