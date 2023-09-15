@@ -424,7 +424,7 @@ A ‘variable’ (i.e., a dictionary entry), has no ‹*type*›. The object it 
 >> x = "ABC"             #← change reference in `x`.
 >> print( type(x) )      #→ str
 >> p = print             #← associate `p` with `print`.
->> p("Hello')            #→ Hello
+>> p("Hello")            #→ Hello
 >> print = bin           #← associate `print` with `bin`.
 >> p( print(123) )       #→ 0b1111011
 ```
