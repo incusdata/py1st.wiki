@@ -10,7 +10,7 @@ First choice to make, is which of many Python [REPL][w-repl]s to use. You can st
 
 To keep things simple, we shall [first](#cpython-repl) consider the ‘stock’ standard CPython command-line REPL running in a [terminal emulator][w-term-emu] or the [Windows Console][w-conhost], though the stock [IDLE][w-idle] graphical console has a ‘nicer’ interface, but is not always installed. And [later](#ipython-repl), the [IPython][w-ipython] REPL, which is a more productive and friendlier REPL. It too, has a GUI console counterpart, called [**qtconsole**][pypi-qtconsole].
 
-From this point, we assume that the **python** and/or **python3** executable is [on your PATH][idgh-py1st-wiki-path] by your own actions, or that you have activated a [virtual environment][idgh-py1st-wiki-venv], which will ensure **python** is on your PATH.
+From this point, we assume that the **python** and/or **python3** executable is on [your PATH][idgh-py1st-wiki-path] by your own actions, or that you have activated a [virtual environment][idgh-py1st-wiki-venv], which will ensure **python** is on your PATH.
 
 [idgh-py1st-wiki-path]:
    ./Your-PATH
@@ -137,7 +137,7 @@ IPython has many [magic commands][ipy-magics] or just ‘magics’, all starting
  * **%cd** — change working directory.
  * **%pwd** — print working directory.
  * **%run** `script.py` — run a `script.py` Python file in the current directory.
- * **%edit** `script.py` — edit a file in a default, or your configured editor (`$EDITOR`).
+ * **%edit** `script.py` — edit a file in your default system editor, or your configured editor (set in the EDITOR environment variable).
  * **%edit** — edit command-line in a temporary file, execute when leaving editor.
 
 [pypi-pip]:
