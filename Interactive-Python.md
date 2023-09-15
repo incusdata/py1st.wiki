@@ -489,32 +489,9 @@ There seems to be no simple way to get a list of [built-in functions][p-fn], but
 >> [f for f in dir(bi) if it.isbuiltin(getattr(bi, f))]
 ```
 
-To inspect the documentation for the any ‹*module*›, we must first [**import**][p-st-import] the module. In general terms, the process is:
-
-&nbsp;&nbsp;&nbsp;&nbsp; [**import**][p-st-import]&nbsp; ‹*module*›<br/>
-&nbsp;&nbsp;&nbsp;&nbsp; [**help**][p-fn-help]**(** ‹*module*› **)**<br/>
-
-To display documentation for the [**math** module][p-m-math], as an example:
-
-#### **repl** — *Show math module documentation*
-```py
->> import math
->> help(math)       #←module documentation.
->> help(math.sqrt)  #←function documentation.
-```
-
 [p-fn]:
    https://docs.python.org/3/library/functions.html
    "Python — Built-In Functions"
-[p-m-math]:
-   https://docs.python.org/3/library/math.html?highlight=math%20module#module-math
-   "Python — math — Mathematical Functions"
-[p-st-import]:
-   https://docs.python.org/3/reference/simple_stmts.html#import
-   "Python — Reference / 7.11 The import Statement"
-[p-fn-help]:
-   https://docs.python.org/3/library/functions.html#help
-   "Python — Built-In Functions # help"
 
 ## Interactive Help
  
@@ -542,6 +519,30 @@ Notice how the prompt changes when you are inside the interactive help REPL.
 [p-kwds]:
    https://docs.python.org/3/reference/lexical_analysis.html#keywords
    "Python — Syntax # 2.3.1 Keywords"
+
+To inspect the documentation for the any ‹*module*›, we must first [**import**][p-st-import] the module. In general terms, the process is:
+
+&nbsp;&nbsp;&nbsp;&nbsp; [**import**][p-st-import]&nbsp; ‹*module*›<br/>
+&nbsp;&nbsp;&nbsp;&nbsp; [**help**][p-fn-help]**(** ‹*module*› **)**<br/>
+
+To display documentation for the [**math** module][p-m-math], as an example:
+
+#### **repl** — *Show math module documentation*
+```py
+>> import math
+>> help(math)       #←module documentation.
+>> help(math.sqrt)  #←function documentation.
+```
+
+[p-m-math]:
+   https://docs.python.org/3/library/math.html?highlight=math%20module#module-math
+   "Python — math — Mathematical Functions"
+[p-st-import]:
+   https://docs.python.org/3/reference/simple_stmts.html#import
+   "Python — Reference / 7.11 The import Statement"
+[p-fn-help]:
+   https://docs.python.org/3/library/functions.html#help
+   "Python — Built-In Functions # help"
 
 # Text IO
 
