@@ -277,8 +277,8 @@ Since it is something that may quickly bother your when you start experimenting 
 ```py
 >> num = 1234.567890
 >> print("num: |%.4f|" % num)               #→ |1234.5679|
->> print("num: |10.4f|" % num)              #→ |  1234.5679|
->> print("num: |-10.4f|" % num)             #→ |1234.5679  |
+>> print("num: |%10.4f|" % num)             #→ |  1234.5679|
+>> print("num: |%-10.4f|" % num)            #→ |1234.5679  |
 >> print("num: |{N:4f}|".format(N=num)      #→ |1234.5679|
 >> print("num: |{N:10.4f}|".format(N=num))  #→ |  1234.5679|
 >> print("num: |{N:<10.4f}|".format(N=num)) #→ |1234.5679  |
