@@ -60,7 +60,7 @@ Having some programming and/or scripting experience will be an advantage, but no
 
 ### Python
 
-To learn and use the [Python][w-python] language, a Python interpreter has to be installed. It should be available on [[Your PATH]]. There are several [implementations][p-alt-impl] of the Python language, but this repository focuses solely on the reference implementation called CPython from its custodians at [**python.org**][python.org]. Alternative implementations are not covered.
+To learn and use the [Python][w-python] language, a Python interpreter has to be installed. It should be available on [your PATH][py1st-w-path-path]. There are several [implementations][p-alt-impl] of the Python language, but this repository focuses solely on the reference implementation called CPython from its custodians at [**python.org**][python.org]. Alternative implementations are not covered.
 
 [python.org]:
    https://python.org
@@ -68,6 +68,9 @@ To learn and use the [Python][w-python] language, a Python interpreter has to be
 [p-alt-impl]:
    https://www.python.org/download/alternatives/
    "Python — Alternative Implementions"
+[py1st-w-path-path]:
+   https://github.com/incusdata/py1st/wiki/Your-PATH#path-variable
+   "GitHub — Incus Data / Python First / Wiki / Your PATH # PATH Variable"
 
 ### Editor
 
