@@ -70,7 +70,7 @@ Useful development package to install are: **yapf**, **black**, **pylint** and *
 $> pip install yapf black pylint flake8 ipython
 ```
 
-For future use and virtual environment duplication, save the list of in&shy;stal&shy;led packages, by creating a `requirements.txt` file (the name is just a common con&shy;vention). You must do this every time you install new packages, update packages, or remove packages.
+For future use and virtual environment duplication, save the list of in&shy;stal&shy;led packages, by creating a **requirements.txt** file (the name is just a common con&shy;vention). You must do this every time you install new packages, update packages, or remove packages.
 
 ```sh
 $> pip freeze > requirements.txt
@@ -78,7 +78,7 @@ $> pip freeze > requirements.txt
 
 ## Use Environment
 
-You can use the virtual environment for multiple projects, but probably should not. If you treat this environment as a learning and ex&shy;peri&shy;men&shy;ta&shy;tion environ&shy;ment, that will be fine. If that is the case, create some directory for your scripts, e.g., `‹workspace›/learn`.
+You can use the virtual environment for multiple projects, but probably should not. If you treat this environment as a learning and ex&shy;peri&shy;men&shy;ta&shy;tion environ&shy;ment, that will be fine. If that is the case, create some directory for your scripts, e.g., ‹*workspace*›**/learn**.
 
 You can install, remove or update packages. You can create, delete, edit and run Python scripts, or use Python in the **python3** (or **python**) REPL.
 
