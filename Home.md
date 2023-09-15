@@ -8,6 +8,20 @@ Python First</a> <!--&#x1F40D;&#x0031;&#xFE0F;&#x20E3; (&#x1F947;)--> Wiki conta
    https://github.com/incusdata/py1st#python-first
    "GitHub — Incus Data / Python First"
 
+| **LICENSE** — ***Wiki Content*** |
+|:---------------------------------|
+| The contents of this wiki, including images (unless otherwise stated), is licensed under the Creative Commons Attribution-NonCommercial 4.0 International ([CC BY-NC 4.0][ccbyncsa]) license. All source code, example snippets, and programs alike, excluding image sources, are licensed under the MIT No Attribution ([MIT-0][lic-mitzero]) license as in explained in [LICENCE][csc1st-demos-lic]. |
+
+[ccbyncsa]:
+   https://creativecommons.org/licenses/by-nc/4.0/
+   "Creative Commons — Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)"
+[lic-mitzero]:
+   https://opensource.org/license/mit-0/
+   "Open Source Initiative — MIT No Attribution License"
+[csc1st-demos-lic]:
+   https://github.com/incusdata/csc1st/blob/main/demos/LICENSE
+   "GitHub — Incus Data / C++ First / Demos / LICENSE"
+
 # Things First
 
 This wiki and associated [repository][idgh-py1st] contains several pages covering topics deemed appropriate for an introduction to the [Python 3][w-python] scripting language. Example [Python 3.10][p-v310] and [later][p-v311] code, will mostly be in the repository, while the wiki pages will contain references to them, and sometimes code extracts.
