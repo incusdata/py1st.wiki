@@ -115,7 +115,7 @@ Again, notice the absence of the **.py** extension.
 
 Your scripts should always have a docstring. It is simply the ‘right thing to do’. And if you followed advice to always encode your scripts as UTF-8, you can use ‘raw’ Unicode characters in your docstrings.
 
-| **NOTE** — Other Docstrings |
+| **NOTE** — **Other Docstrings** |
 |:----------------------------|
 | [Docstrings][w-docstr] can also appear as the first expression statement inside the blocks of [**class**][p-ref-class]es and [functions][p-st-funcdef]. Like a module, each of these constructs also have a **\_\_doc\_\_** attribute, where these docstrings are stored and retrieved by functions like [**help**][p-fn-help] and modules like [**pydoc**][p-lib-pydoc].|
 
