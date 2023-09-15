@@ -489,10 +489,19 @@ There seems to be no simple way to get a list of [built-in functions][p-fn], but
 >> [f for f in dir(bi) if it.isbuiltin(getattr(bi, f))]
 ```
 
-To inspect the documentation for the [**math** module][p-m-math], as an example, we must first [**import**][p-st-import]. In general terms, the process is:
+To inspect the documentation for the any ‹*module*›, we must first [**import**][p-st-import] the module. In general terms, the process is:
 
 &nbsp;&nbsp;&nbsp;&nbsp; [**import**][p-st-import]&nbsp; ‹*module*›<br/>
 &nbsp;&nbsp;&nbsp;&nbsp; [**help**][p-fn-help]**(** ‹*module*› **)**<br/>
+
+To display documentation for the [**math** module][p-m-math], as an example:
+
+#### **repl** — *Show math module documentation*
+```py
+>> import math
+>> help(math)       #←module documentation.
+>> help(math.sqrt)  #←function documentation.
+```
 
 [p-fn]:
    https://docs.python.org/3/library/functions.html
