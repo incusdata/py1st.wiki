@@ -497,8 +497,6 @@ Well, guess we *do* endorse the following…
    https://www.onlinegdb.com/
    "Online GDB"
 
-----
-
 <!--
 # Experiments
 
