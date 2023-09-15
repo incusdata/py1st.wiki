@@ -90,7 +90,7 @@ You can now type `exit()`‹CR› to terminate the Python REPL — we have estab
 
 ## IPython REPL
 
-A much friendlier Python REPL can be found in the guise of [IPython][w-ipython]. This requires the [**ipython** package][pypi-ipython] to be installed with [**pip**][pypi-pip], preferably in a [virtual environment][idgh-py1st-wiki-venv]. 
+A much friendlier Python REPL can be found by way of [IPython][w-ipython]. This requires the [**ipython** package][pypi-ipython] to be installed with [**pip**][pypi-pip], preferably in a [virtual environment][idgh-py1st-wiki-venv]. 
 
 ```
 $> pip install ipython

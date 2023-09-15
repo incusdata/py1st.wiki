@@ -74,7 +74,7 @@ To learn and use the [Python][w-python] language, a Python interpreter has to be
 
 ### Editor
 
-Although any text editor will do, you should probably use a [code editor][w-code-editor]. If you have no particular preference, just use [VSCode][w-vscode]; it is [free][ms-vscode-dl] and has [good support][ms-vscode-python] for Python. Make sure `code` (the VSCode executable) is on your `PATH`, for an easier life.
+Although any text editor will do, you should probably use a [code editor][w-code-editor]. If you have no particular preference, just use [VSCode][w-vscode]; it is [free][ms-vscode-dl] and has [good support][ms-vscode-python] for Python. Make sure **code** (the VSCode executable) is on [your PATH][py1st-w-path-path], for an easier life.
 
 If you are using GitHub's [Codespaces][gh-codespaces], you can run VSCode in the browser, if you feel so inclined. Their ‘blank’ template has Python as well as a number of common third party packages installed, including [IPython][w-ipython].
 
@@ -103,7 +103,7 @@ It is immaterial which operating system's [CLI][w-cli] (character-based interfac
 
 From the command-line, at minimum, you should be able to:
 
- * manage your `PATH`, and other environment variables;
+ * manage [your PATH][py1st-w-path-path], and other environment variables;
  * navigate & manage directories;
  * create, delete, rename files;
  * edit Python files (scripts); and
