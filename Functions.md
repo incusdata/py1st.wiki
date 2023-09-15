@@ -1678,14 +1678,14 @@ Which brings us to Python decorator *syntax*, which simplifies the decoration, b
 The above pattern can only be applied *after* the function has been defined, while the short hand decorator syntax comes *before* the definition:
 
 &nbsp;&nbsp;&nbsp;&nbsp; **@**‹*decorator*›<br/>
-&nbsp;&nbsp;&nbsp;&nbsp; **def** ‹*ident*›**(** ‹*args*› **)**<br/>
+&nbsp;&nbsp;&nbsp;&nbsp; **def** ‹*ident*›**(** ‹*args*› **):**<br/>
 &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; ···
 
 Functions can be decorated multiple times, even with the same decorator:
 
 &nbsp;&nbsp;&nbsp;&nbsp; **@**‹*decorator₁*›<br/>
 &nbsp;&nbsp;&nbsp;&nbsp; **@**‹*decorator₂*›<br/>
-&nbsp;&nbsp;&nbsp;&nbsp; **def** ‹*ident*›**(** ‹*args*› **)**<br/>
+&nbsp;&nbsp;&nbsp;&nbsp; **def** ‹*ident*›**(** ‹*args*› **):**<br/>
 &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; ···
 
 A decorator must appear on a line by itself, but may be followed by a comment. Here is a simple **decorator** function applied multiple times:
