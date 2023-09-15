@@ -1,5 +1,5 @@
 <p><sub><a href="https://python.org" title="CPython Home Page"><img src="https://github.com/incusdata/py1st/blob/main/res/w-py-ico.svg?raw=true" height="24px"/></sub></a> <a href="https://github.com/incusdata/py1st#python-first" title="GitHub — Incus Data / Python First">
-Python First</a> <!--&#x1F40D;&#x0031;&#xFE0F;&#x20E3; (&#x1F947;)--> Wiki contains pages roughly organised in the order they could be read, much like chapters in a book. Towards the end of many pages, more advanced material may be discussed. Beginners can safely ignore advanced material in the short term — the content can be revisited when appropriate.</p>
+Python First</a> <!--&#x1F40D;&#x0031;&#xFE0F;&#x20E3; (&#x1F947;)--> Wiki contains pages covering important Python topics. The order they could be read, depends on you requirements — each page is roughly chapter length. Towards the end of many pages, more advanced material may be discussed. Beginners can safely ignore advanced material in the short term — the content can be revisited when appropriate.</p>
 
 [idgh-pylogo-svg]:
    https://github.com/incusdata/py1st/blob/main/res/w-py-ico.svg
