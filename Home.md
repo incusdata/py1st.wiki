@@ -170,7 +170,7 @@ On Windows, you will be well-served by [Windows Terminal][w-wt] (`wt.exe`), thou
 
 ### OS
 
-Any operating system supported by Python. When operating system specifics come up, we shall mention Linux, macOS, and Windows (10/11). [WSL][w-wsl] (Windows Subsystem for Linux) *is* Linux, so that will do as well.
+Any operating system supported by Python. When operating system specifics come up, we cover Linux, macOS, and Windows (10/11). [WSL][w-wsl] (Windows Subsystem for Linux) *is* Linux, so that will do as well.
 
 [w-wsl]:
    https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux
