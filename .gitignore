@@ -129,6 +129,8 @@ dmypy.json
 .pyre/
 
 # Custom
+.vscode
+*.html
 Session.vim
 ideas.md
 shadowtxt.svg
