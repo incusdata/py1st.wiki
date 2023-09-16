@@ -8,7 +8,7 @@ Python First</a> <!--&#x1F40D;&#x0031;&#xFE0F;&#x20E3; (&#x1F947;)--> Wiki conta
    https://github.com/incusdata/py1st#python-first
    "GitHub — Incus Data / Python First"
 
-| **LICENSE** — **Wiki Content** |
+| **LICENSE** — *Wiki Content* |
 |:---------------------------------|
 | The contents of this wiki, including images (unless otherwise stated), is licensed under the Creative Commons Attribution-NonCommercial 4.0 International ([CC BY-NC 4.0][ccbyncsa]) license. All source code, example snippets, and programs alike, excluding image sources, are licensed under the MIT No Attribution ([MIT-0][lic-mitzero]) license.
 
@@ -390,8 +390,8 @@ These are loosely-defined terms. It is possible for a library to mean a single P
 
 A non-exhaustive list of categorised resource which may be useful is below.
 
-| &#x002A;&#xFE0F;&#x20E3; **DISCLAIMER** |
-| :-------------------------------------- |
+| &#x23FA; **DISCLAIMER** |
+| :-----------------------|
 | We do not claim suitability of these resources for your requirements. No affiliation with associated individuals, groups, companies, or ideologies, exists. We do not necessarily endorse, nor are we endorsed by, any of the aforementioned. ([WANL](## "We Are Not Lawyers")) |
 
 ## Python Distributions
