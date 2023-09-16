@@ -197,7 +197,7 @@ $> rundll32.exe sysdm.cpl,EditEnvironmentVariables
 
 You can double-click on any variable to modify its value. That will save modifications in the Registry. For this to have effect, only new programs you open, like a new PowerShell session, will see these modifications. That is because programs generally only read variables from the Registry on startup, and makes a *copy* of it.
 
-| &#x2139;&#xFE0F; NOTE — Windows Registry Variables |
+| &#x2139;&#xFE0F; **NOTE** — **Windows Registry Variables** |
 | :------------------------------------------------- |
 | When a program is launched via the Windows GUI, a copy of the *system* environment variables is first made, then any changes and additions from the *user* environment variables are copied. Generally, you only want to modify user environment variables. Modifying the wrong system environment variables can lead to an unworkable system. |
 
@@ -412,7 +412,7 @@ $= cmd
 $> setx PATH "‹new-path›;%PATH%"
 ```
 
-| &#x2139;&#xFE0F; NOTE — Windows Registry |
+| &#x2139;&#xFE0F; **NOTE** — **Windows Registry** |
 | :--------------------------------------- |
 | Above, `sp` is an alias for [Set-ItemProperty][pwsh-sp]. All the Windows examples will set the `PATH` in the *user's* registry (HKCU), *not* the System registry (HKLM). To set it system-wide, you need to run the commands in a ‘Run as Administrator’ session, and where appropriate, change `User` to `System`, and `HKCU` to `HKLM`.|
 
