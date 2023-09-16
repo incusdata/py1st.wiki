@@ -434,7 +434,7 @@ For Unix-like operating systems, you can use the [**which** command][ss64-bash-w
 
 The **where** command will show *all* ‹*command*› executables found, in the order they were found. It is the first one, that is important.
 
-| &#x2139;&#xFE0F; NOTE — Windows' Fake Python |
+| &#x2139;&#xFE0F; **NOTE** — *Windows' Fake Python* |
 | :------------------------------------------------- |
 | A stock Windows installation has a ‘fake’ **python.exe** executable that will be on your `PATH`. It is located in<br/>
 &nbsp;&nbsp;&nbsp;&nbsp; `C:\Users\‹user›\AppData\Local\Microsoft\WindowsApps`.<br/>
