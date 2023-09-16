@@ -1227,7 +1227,7 @@ By the same token, assume you have a function like [**seven**](#py--function-wit
 D = {'keya':'value A', 'keyb':123}
 ```
 
-We can call [**seven**](#py--function-with-keyword-dictionary-parameter) by manually ‘unpacking’ the keyword arguments, which is again not a very robust approach. The Python alternative is *dictionary argument unpacking*, using the ‘\*\*‹*dict*›’ syntax, where ‹*di t*› must be a [**dict**][p-fn-dict]ionary:
+We can call [**seven**](#py--function-with-keyword-dictionary-parameter) by manually ‘unpacking’ the keyword arguments, which is again not a very robust approach. The Python alternative is *dictionary argument unpacking*, using the ‘__\*\*__‹*dict*›’ syntax, where ‹*dict*› must be a [**dict**][p-fn-dict]ionary:
 
 #### **py** — *Unpacking dictionary as individual keyword arguments*
 ```py
