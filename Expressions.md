@@ -329,7 +329,7 @@ fn(arg)                              #← or: `fn(param=arg)`
 print(arg)                           #→ ['A', 'X', 'C']
 ```
 
-If `arg` and `param` were visible in the same scope, ‘arg **`is` param’ would return [**True**][p-lit-true].
+If **arg** and **param** were visible in the same scope, ‘**arg** **is** **param**’ would return [**True**][p-lit-true].
 
 [p-op-is]:
    https://docs.python.org/3/reference/expressions.html#is-not
