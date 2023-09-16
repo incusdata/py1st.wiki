@@ -80,7 +80,7 @@ Docstrings are stored in the **\_\_doc\_\_** attribute of modules, classes and f
 
 The [**doctest**][p-lib-doctest] allows you to write [tests][w-tests] as part of the docstring, in the form of example calls with expected results.
 
-| &#x23FA; **NOTE** — *Long Strings as DocStrings*     |
+| &#x23FA; **NOTE** — **Long Strings as DocStrings**     |
 |:--------------------------------------------|
 |When you use a long string as *docstrings*, Python will remove the first newline if the long string starts with only **"""** (or **'''**) on a line by itself. It will also remove all indentation, up to the level of the starting **"""** (or **'''**). This is a special case, and does not apply to long strings used anywhere else.|
 

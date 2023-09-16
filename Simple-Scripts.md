@@ -206,10 +206,10 @@ $> ‹command›
 $> echo $?
 #= pwsh
 $> ‹command›
-#> echo $LastExitcode
+$> echo $LastExitcode
 #= cmd
 $> ‹command›
-#> echo %ERRORLEVEL%
+$> echo %ERRORLEVEL%
 ```
 
 Here is a Python script called **exitcode.py** that you can experiment with. It will return a random exit code in the range [0…255], if no command-line argument was passed. Otherwise, if the command-line argument is an integer in this range, it will return that instead.
@@ -402,8 +402,8 @@ if __name__ == '__main__':
    https://docs.python.org/3/library/sys.html#sys.argv
    "Python Library — sys # sys.argv"
 
-| **ADVICE** — **Editor Settings** |
-|:---------------------------------|
+| &#x2139;&#xFE0F; **ADVICE** — **Editor Settings** |
+|:--------------------------------------------------|
 | And a final reminder: set your file encoding to UTF-8 in your editor, and even on Windows, use ‘Unix line endings’ (‹LF›) not ‘Windows line endings’ (‹CR›‹LF›). Indentation width should be 4 spaces (not hard ‹TAB› characters — set tab expansion on).|
 
 [p-lib-pydoc]:
