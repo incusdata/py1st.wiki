@@ -436,9 +436,9 @@ The **where** command will show *all* ‹*command*› executables found, in the 
 
 | &#x2139;&#xFE0F; **NOTE** — *Windows' Fake Python* |
 | :------------------------------------------------- |
-| A stock Windows installation has a ‘fake’ **python.exe** executable that will be on your `PATH`. It is located in<br/>
-&nbsp;&nbsp;&nbsp;&nbsp; `C:\Users\‹user›\AppData\Local\Microsoft\WindowsApps`.<br/>
-If this is the first `python.exe` showing up, running it will take you to the Windows Store, from where you can install Python. We do not recommend this route. Install Python ‘normally’ from [python.org][p-dl], and make sure its `python.exe` can be found first. |
+| A stock Windows installation has a ‘fake’ **python.exe** executable that will be on your `PATH`. It is located in |
+| `C:\Users\‹user›\AppData\Local\Microsoft\WindowsApps`. |
+| If this is the first `python.exe` showing up, running it will take you to the Windows Store, from where you can install Python. We do not recommend this route. Install Python ‘normally’ from [python.org][p-dl], and make sure its `python.exe` can be found first. |
 
 On Windows, you should have 3 Python related paths, in the following order. Here ‹*python-install-dir*› refers to something like `C:\Program Files\Python310`, (or …`Python311`) — it all depends on where is was installed on your PC:
 
