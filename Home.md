@@ -8,7 +8,7 @@ Python First</a> <!--&#x1F40D;&#x0031;&#xFE0F;&#x20E3; (&#x1F947;)--> Wiki conta
    https://github.com/incusdata/py1st#python-first
    "GitHub — Incus Data / Python First"
 
-| &nbsp; **LICENSE** — *Wiki Content* |
+| &#x23FA; **LICENSE** — *Wiki Content* |
 |:------------------------------------|
 | The contents of this wiki, including images (unless otherwise stated), is licensed under the Creative Commons Attribution-NonCommercial 4.0 International ([CC BY-NC 4.0][ccbyncsa]) license. All source code, example snippets, and programs alike, excluding image sources, are licensed under the MIT No Attribution ([MIT-0][lic-mitzero]) license.
 
@@ -43,7 +43,7 @@ This wiki provides information for beginners to intermediate Python learners.
 
 Before starting to learn Python, it is important to have the necessary tools and to set realistic expectations. However, as the age of AI-assisted programming and learning is dawning, you may be able to take a non-traditional approach — but that's your prerogative.
 
-&nbsp;&nbsp;&nbsp;&nbsp;TLDR:&nbsp;&nbsp; [os](#os) → [terminal](#terminal) → [shell](#shell) → [python](#python) → [you](#you)
+&nbsp;&nbsp;&nbsp;&nbsp;TL;DR:&nbsp;&nbsp; [os](#os) → [terminal](#terminal) → [shell](#shell) → [python](#python) → [you](#you)
 
 ### You
 
@@ -500,7 +500,7 @@ Well, guess we *do* endorse the following…
 <!--
 # Experiments
 
-ℹ️ ✅⚠️❌‼️⛔️
+ℹ️ ✅⚠️❌‼️⛔️⚪⚫⚡★ ☆
 
 &#x203C;&#xFE0F;
 
