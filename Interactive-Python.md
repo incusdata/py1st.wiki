@@ -612,11 +612,11 @@ It is possible for [**input**][p-fn-input] to return an empty string. When ‹Ct
 
 #### **repl** — *Text input*
 ```py
->> print("Name?: ", end='')       #← prompt user.
->> name = readline()              #← wait for input.
->> print(f"You entered: {name}")  #← use input.
->> name = readline("Name?: ")     #← prompt & wait for input.
->> print(f"You entered: {name}")  #← use input.
+>> print("Name?: ", end='')         #← prompt user.
+>> name = input()                   #← wait for input.
+>> print(f"You entered: {name}")    #← use input.
+>> name = input("Name?: ")          #← prompt & wait for input.
+>> print(f"You entered: {name}")    #← use input.
 ```
 
 You do not always need text input; sometimes you want the user to enter, for example, an [**int**][p-fn-int]eger value. So, if the user enters `123`, [**input**][w-fn-input] will return a [**str**][p-fn-str] value: `"123"`. It *looks* like a number, but in the computer, it is just a sequence of characters — we cannot perform arithmetic on strings.
