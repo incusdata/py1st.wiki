@@ -472,7 +472,7 @@ Well, guess we *do* endorse the following…
 
 ## Online Interpreters
 
- * [Python.org Shell][py-org-shell] — On the official Python domain. Very limited.
+ * [**Python.org Shell**][py-org-shell] — On the official Python domain. Very limited.
  * [**Online Python**][online-py] — Editor, arguments, interactive standard input, and standard output.
  * [**glot.io**][glot.io] — Editor, pre-enter standard input, standard output.
  * [**Python Fiddle**][py-fiddle] — Editor, standard output.
