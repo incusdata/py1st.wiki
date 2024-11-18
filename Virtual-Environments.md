@@ -43,7 +43,7 @@ $> python3 -m venv ‹venv›
 $> python -m venv ‹venv›
 ```
 
-A new directory with the name ‹*venv*› will be created in the current directory. Run `venv --help` to see other options you may find useful.
+A new directory with the name ‹*venv*› will be created in the current directory. Run `python -m venv --help` to see other options you may find useful. (Use `python3` on Unix & Linux).
 
 | &#x2139;&#xFE0F; **NOTE** — Python Executable Naming |
 |:--------------------------------------|
