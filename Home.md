@@ -472,12 +472,16 @@ Well, guess we *do* endorse the following…
 
 ## Online Interpreters
 
+ * [Python.org Shell][py-org-shell] — On the official Python domain. Very limited.
  * [**Online Python**][online-py] — Editor, arguments, interactive standard input, and standard output.
  * [**glot.io**][glot.io] — Editor, pre-enter standard input, standard output.
  * [**Python Fiddle**][py-fiddle] — Editor, standard output.
  * [**Online GDB**][online-gdb-py] — Editor, arguments, interactive standard input, standard output.
  * [**Another List**][iwp-opide] — Another list of online Python IDEs, interpreters & [REPL][w-repl]s.
 
+[py-org-shell]:
+   https://www.python.org/shell/
+   "Python.org / shell — In-browser Python REPL"
 [online-py]:
    https://www.online-python.com/
    "Online Python"
