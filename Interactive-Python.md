@@ -619,7 +619,7 @@ It is possible for [**input**][p-fn-input] to return an empty string. When ‹Ct
 >> print(f"You entered: {name}")    #← use input.
 ```
 
-You do not always need text input; sometimes you want the user to enter, for example, an [**int**][p-fn-int]eger value. So, if the user enters `123`, [**input**][w-fn-input] will return a [**str**][p-fn-str] value: `"123"`. It *looks* like a number, but in the computer, it is just a sequence of characters — we cannot perform arithmetic on strings.
+You do not always need text input; sometimes you want the user to enter, for example, an [**int**][p-fn-int]eger value. So, if the user enters `123`, [**input**][p-fn-input] will return a [**str**][p-fn-str] value: `"123"`. It *looks* like a number, but in the computer, it is just a sequence of characters — we cannot perform arithmetic on strings.
 
 Strings that ‘look like’ integers can be converted to strings using [**int**][p-fn-int]. When the string does *not* ‘look like’ an integer, [**int**][p-fn-int] will raise a **ValueError** exception. Which means you have to ‘handle’ the exception, otherwise your program will crash immediately.
 
