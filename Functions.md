@@ -2,7 +2,7 @@ Functions are callable objects that accept input arguments, perform specific ope
 
 # Basic Syntax
 
-Functions are created with the [**def** keyword][p-st-def], with a name (‹*ident*›ifier), followed by parentheses enclosing a optional argument list (‹*args*›), followed by a ‹*block*›, which constitutes the ‘body’ of the function.
+Functions are created with the [**def** keyword][p-st-def], with a name (‹*ident*›ifier), followed by parentheses enclosing an optional argument list (‹*args*›), followed by a ‹*block*›, which constitutes the ‘body’ of the function.
 
 Like [assignment][p-st-assign], [**def**][p-st-def] creates a name, and associates that name with the code ‘value’. Multiple names can reference the same function, just like multiple names can store references to the same list, tuple, dictionary, etc.
 
