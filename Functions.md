@@ -786,7 +786,7 @@ def foo (param):                     #← parameter list.
     v = "DEF"                        #← local variable.
     print(f"param={param}, v={v}")
                                      #← implicit `return None`
-print(callab(foo))                   #→ True
+print(callable(foo))                 #→ True
 foo("ABC")                           #← one positional argument.
 foo(param="ABC")                     #← keyword argument call.
 foo.__call__("ABC")                  #← long way to call `foo`.
